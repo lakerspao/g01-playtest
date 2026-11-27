@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="翻一翻行李箱，凑三个同款就能消除——把箱子装空就出发。">
+<meta property="og:title" content="塞行李箱">
+<meta property="og:description" content="翻一翻，凑三个同款，把箱子装空。这局我过不去，你行你来。">
+<meta property="og:image" content="./assets/cover/cover.jpg">
+<title>塞行李箱</title>
+<style>
+  :root { --brand: #7a9a3c; --pop0: 1.22; --pop1: 0.94; --magnet-ms: 170ms; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #12171f; overflow: hidden; color: #e8edf5;
+    font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; -webkit-user-select: none; user-select: none; }
+  #app { position: relative; display: flex; flex-direction: column; height: 100%; }
+  #c { flex: 1; min-height: 0; width: 100%; display: block; touch-action: none; }
+  .hidden { display: none !important; }
+
+  /* HUD：第一行玩家信息，第二行调试参数（?dev=1 才显示）；只占左上，右上留给微信胶囊 */
+  #hud { position: absolute; left: 10px; top: 10px; padding: 7px 10px; border-radius: 10px; pointer-events: none; white-space: pre;
+    background: rgba(10, 14, 22, .55); font: 14px/1.4 system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; color: #e8edf5; }
+  #hud2 { margin-top: 3px; font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #8494ab; display: none; }
+  body.dev #hud2 { display: block; }
+  #topbar { position: absolute; left: 10px; top: 66px; display: flex; gap: 6px; }
+  #topbar button { font: 13px system-ui, -apple-system, "PingFang SC", sans-serif; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .18); background: rgba(24, 30, 42, .72); color: #e8edf5; }
+  #devbar { display: none; gap: 6px; }
+  body.dev #devbar { display: flex; }
+  body.clean #hud, body.clean #topbar, body.clean #slotHint, body.clean #toast { display: none; }
+
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8; }
+  #toast { position: absolute; left: 50%; top: 40%; transform: translate(-50%, 0); padding: 8px 14px; border-radius: 10px;
+    background: rgba(20, 24, 34, .88); font-size: 15px; opacity: 0; transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; z-index: 9; }
+  #toast.show { opacity: 1; transform: translate(-50%, -8px); }
+
+  /* 底部槽位栏：品牌色只出现在沿口一条线，槽位挖空成深色 */
+  #slotbar { position: relative; padding: 10px 12px 8px; background: #1c2430; border-top: 3px solid var(--brand); }
+  #slotbar.pulse { animation: pulse .22s ease-out; }
+  @keyframes pulse { 0% { box-shadow: inset 0 0 0 0 rgba(255, 255, 255, .55); } 100% { box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0); } }
+  #slotRow { --slot: min(52px, calc((100vw - 24px - 48px) / 7)); position: relative; display: flex; justify-content: center; gap: 8px; height: var(--slot); }
+  .slot { width: var(--slot); height: var(--slot); border: 2px dashed #46546a; border-radius: 14px; background: #151c27; flex: none; }
+  #chips { position: absolute; inset: 0; pointer-events: none; }
+  #fly { position: absolute; inset: 0; pointer-events: none; }
+  .pt { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; z-index: 6; }
+
+  /* 槽位底片 / 飞行物 = 2D 图标：身份色打底 + CSS 画的招牌细节（只在托盘 / 飞入时；堆里靠颜色 + 剪影）*/
+  .chip, .fly { position: absolute; left: 0; top: 0; background-color: var(--col); will-change: transform;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), inset 0 2px 0 rgba(255, 255, 255, .22), 0 2px 5px rgba(0, 0, 0, .38); }
+  .chip { transform: translate(calc(var(--x, 0px) + var(--mx, 0px)), var(--y, 0px)); transition: transform .22s ease-out; z-index: 2; }
+  .chip.landing { opacity: 0; }
+  .chip.pop { animation: pop .22s ease-out; } /* 落位回弹：easeOutBack 的过冲量来自 JUICE.LAND_BACK（ui.applyTheme 写进 --pop0 / --pop1）*/
+  .chip.magnet { animation: magnet var(--magnet-ms) ease-out; }
+  .chip.hitflash { animation: hitflash .09s steps(2, jump-none); }
+  .chip.clearing { animation: clear .26s ease-in forwards; }
+  .fly { z-index: 5; }
+  @keyframes pop { 0% { scale: var(--pop0); } 55% { scale: var(--pop1); } 100% { scale: 1; } }
+  @keyframes magnet { 0% { scale: 1; } 40% { scale: 1.07; } 100% { scale: 1; } }
+  @keyframes hitflash { 0% { filter: brightness(4) saturate(0); box-shadow: 0 0 0 4px #fff; } 100% { filter: brightness(1.6); box-shadow: 0 0 0 4px rgba(255, 255, 255, .4); } }
+  @keyframes clear { to { scale: 1.45; rotate: 12deg; opacity: 0; } }
+  .sphere { border-radius: 50%; }
+  .cyl { border-radius: 40% / 12%; }
+  .chip::before, .chip::after, .fly::before, .fly::after { content: ''; position: absolute; pointer-events: none; }
+  [data-type="shirt"] { border-radius: 18% 18% 14% 14%; }
+  [data-type="shirt"]::before { left: 30%; top: 6%; width: 40%; height: 24%; background: rgba(0, 0, 0, .28); clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%); } /* 领口 */
+  [data-type="shirt"]::after { left: 47%; top: 28%; width: 6%; height: 52%; background: rgba(0, 0, 0, .2); border-radius: 2px; } /* 门襟 */
+  [data-type="jeans"] { border-radius: 22% 22% 30% 30%; background: linear-gradient(180deg, rgba(255, 255, 255, .18) 0 18%, transparent 18%), var(--col); } /* 腰头 */
+  [data-type="jeans"]::before, [data-type="jeans"]::after { top: 32%; width: 3px; height: 56%; background: rgba(255, 255, 255, .55); border-radius: 2px; } /* 双裤线 */
+  [data-type="jeans"]::before { left: 26%; } [data-type="jeans"]::after { left: 71%; }
+  [data-type="book"] { border-radius: 8%; }
+  [data-type="book"]::before { left: 0; top: 0; bottom: 0; width: 20%; background: rgba(0, 0, 0, .3); border-radius: 4px 0 0 4px; } /* 书脊 */
+  [data-type="book"]::after { left: 28%; top: 34%; width: 56%; height: 32%; background: #fff1cf; border-radius: 3px; } /* 书名条 */
+  [data-type="charger"] { border-radius: 22%; }
+  [data-type="charger"]::before { inset: 14%; border-radius: 50%; border: calc(var(--chip) * .09) solid #cdd5df; } /* 线缆环 */
+  [data-type="charger"]::after { left: 36%; top: 36%; width: 28%; height: 28%; background: #ff9f1c; border-radius: 20%; } /* 插头 */
+  [data-type="bottle"] { border-radius: 40% / 12%; background: linear-gradient(90deg, rgba(255, 255, 255, .3) 0 18%, transparent 18% 78%, rgba(0, 0, 0, .12) 78%), var(--col); }
+  [data-type="bottle"]::before { left: 20%; top: 0; width: 60%; height: 15%; background: #0d7a6e; border-radius: 40% 40% 20% 20%; } /* 杯盖 */
+  [data-type="bottle"]::after { left: 8%; top: 46%; width: 84%; height: 22%; background: #f4efe2; border-radius: 3px; } /* 标签 */
+  [data-type="ball"] { border-radius: 50%; background: repeating-conic-gradient(from 20deg, var(--col) 0 30deg, #fff6e8 30deg 60deg); }
+  [data-type="ball"]::before { inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .6) 0 14%, transparent 42%); } /* 高光 */
+  [data-type="camera"] { border-radius: 16%; }
+  [data-type="camera"]::before { inset: 20%; border-radius: 50%; border: calc(var(--chip) * .04) solid #4a515c; /* 镜头 */
+    background: radial-gradient(circle at 50% 50%, #e6f9ff 0 22%, #6fd3ff 24% 42%, #1b1f26 44% 100%); }
+  [data-type="camera"]::after { left: 10%; top: 8%; width: 80%; height: 12%; background: #4a515c; border-radius: 3px; } /* 顶板 */
+  [data-type="socks"] { clip-path: polygon(0 0, 56% 0, 56% 54%, 100% 54%, 100% 100%, 0 100%); border-radius: 0; } /* L 形 */
+  [data-type="socks"]::before { left: 5%; top: 6%; width: 46%; height: 16%; background: repeating-linear-gradient(90deg, #e6dcff 0 3px, transparent 3px 7px); } /* 罗纹口 */
+  [data-type="hat"] { border-radius: 50%; }
+  [data-type="hat"]::before { inset: 24%; border-radius: 50%; background: var(--col); filter: brightness(.9); box-shadow: inset 0 calc(var(--chip) * -.09) 0 rgba(90, 61, 34, .8); } /* 帽顶 + 帽带 */
+  [data-type="laptop"] { border-radius: 10%; }
+  [data-type="laptop"]::before { left: 10%; top: 14%; width: 80%; height: 54%; background: #14213d; border-radius: 8%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25); } /* 屏面 */
+  [data-type="laptop"]::after { left: 38%; top: 76%; width: 24%; height: 14%; background: rgba(0, 0, 0, .12); border-radius: 20%; } /* 触控板 */
+  [data-type="kit"] { border-radius: 36%; }
+  [data-type="kit"]::before { left: 12%; top: 40%; width: 76%; height: 5%; background: repeating-linear-gradient(90deg, #e9f1ec 0 4px, transparent 4px 8px); border-radius: 2px; } /* 拉链 */
+  [data-type="toy"] { border-radius: 44% 44% 40% 40%; background: radial-gradient(ellipse 26% 18% at 50% 64%, #fff1d6 0 100%, transparent 100%), var(--col); }
+  [data-type="toy"]::before, [data-type="toy"]::after { top: -10%; width: 28%; height: 28%; border-radius: 50%; background: var(--col); } /* 耳朵 */
+  [data-type="toy"]::before { left: 4%; } [data-type="toy"]::after { right: 4%; }
+  #slotHint { text-align: center; font-size: 13px; line-height: 1.4; color: #b9c4d6; margin-top: 6px; min-height: 18px; }
+
+  /* 结算层：爆箱整屏压暗；通关只压暗上方一条，合盖后的箱子要留在画面里 */
+  #overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: rgba(12, 16, 24, .74); z-index: 10; }
+  #overlay.win { justify-content: flex-start; padding-top: 11%; gap: 8px;
+    background: linear-gradient(180deg, rgba(12, 16, 24, .82) 0%, rgba(12, 16, 24, .6) 34%, rgba(12, 16, 24, 0) 58%); }
+  #ovTitle { font-size: 44px; font-weight: 800; letter-spacing: 3px; }
+  #ovSub { font-size: 15px; color: #aab7c9; text-align: center; padding: 0 16px; }
+  #ovBadge .badge { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: #aab7c9; }
+  .medals { display: flex; gap: 6px; }
+  .medal { padding: 2px 9px; border-radius: 999px; border: 1px solid #4a5a70; color: #6f7f95; font-weight: 700; font-size: 12px; }
+  .medal.on { background: #ff9f43; border-color: #ff9f43; color: #1d2430; }
+  #ovBtnRow { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  #ovBtn { margin-top: 12px; font-size: 18px; padding: 10px 30px; border-radius: 999px; border: 0; background: #ff9f43; color: #1d2430; font-weight: 700; cursor: pointer; }
+  #ovShare { margin-top: 12px; font: inherit; font-size: 16px; padding: 10px 20px; border-radius: 999px; border: 2px solid #ff9f43; background: transparent; color: #ffb770; font-weight: 700; cursor: pointer; }
+
+  /* 主页：关卡入口（带失败徽章）、每日行李箱、主题套装、音效 / 震动 */
+  #home { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 13, 20, .86); z-index: 20; }
+  #home .panel { width: min(420px, 92vw); display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #1a2230; border: 1px solid #2c3949; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
+  #home h1 { margin: 0; font-size: 30px; letter-spacing: 4px; }
+  #home .sub { margin: 0; color: #aab7c9; font-size: 14px; }
+  #home .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  #home button { font: inherit; color: #e8edf5; background: #243042; border: 1px solid #3a4a60; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: left; }
+  #home button.on { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+  #home button:disabled { opacity: .5; cursor: default; }
+  #home .lv { flex: 1 1 30%; display: flex; flex-direction: column; gap: 2px; }
+  #home .lv b { font-size: 15px; }
+  #home .lv span { font-size: 12px; color: #aab7c9; }
+  #home .lv em { font-style: normal; font-size: 11px; color: #ffd27a; }
+  #home .wide { display: flex; flex-direction: column; gap: 2px; }
+  #home .wide span { font-size: 12px; color: #aab7c9; }
+  #home .toggles label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <div id="hud"><div id="hud1"></div><div id="hud2"></div></div>
+  <div id="topbar">
+    <button id="btnHome" aria-label="主页">☰ 主页</button>
+    <span id="devbar">
+      <button id="btnRestart">重开</button>
+      <button id="btnNext">下一关</button>
+      <button id="btnAuto">自动试玩</button>
+    </span>
+  </div>
+  <div id="flash"></div>
+  <div id="toast"></div>
+  <div id="slotbar">
+    <div id="slotRow">
+      <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+      <div id="chips"></div>
+    </div>
+    <div id="slotHint">点物品放进槽位 · 凑 3 个同款消除 · 被压住的先拖开</div>
+  </div>
+  <div id="fly"></div>
+  <div id="overlay" class="hidden">
+    <div id="ovTitle"></div>
+    <div id="ovBadge"></div>
+    <div id="ovSub"></div>
+    <div id="ovBtnRow">
+      <button id="ovBtn"></button>
+      <button id="ovShare" class="hidden">这局我过不去，你行你来 ↗</button>
+    </div>
+  </div>
+  <div id="home" class="hidden">
+    <div class="panel">
+      <h1>塞行李箱</h1>
+      <p class="sub">翻一翻，凑三个同款，把箱子装空</p>
+      <div id="homeLevels" class="row"></div>
+      <button id="homeDaily" class="wide"></button>
+      <div id="homeThemes" class="row"></div>
+      <div class="row toggles">
+        <label><input type="checkbox" id="tglSfx"> 音效</label>
+        <label><input type="checkbox" id="tglVib"> 震动</label>
+      </div>
+      <button id="homeClose">回到箱子</button>
+    </div>
+  </div>
+</div>
+<!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
+     开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
+<script type="module" src="./dist/bundle.js"></script>
+</body>
+</html>
