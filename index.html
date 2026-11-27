@@ -111,7 +111,7 @@
   #ovBtn { margin-top: 12px; font-size: 18px; padding: 10px 30px; border-radius: 999px; border: 0; background: #ff9f43; color: #1d2430; font-weight: 700; cursor: pointer; }
   #ovShare { margin-top: 12px; font: inherit; font-size: 16px; padding: 10px 20px; border-radius: 999px; border: 2px solid #ff9f43; background: transparent; color: #ffb770; font-weight: 700; cursor: pointer; }
 
-  /* 主页：关卡入口（带失败徽章）、每日行李箱、主题套装、音效 / 震动 */
+  /* 主页：关卡入口（带失败徽章）、每日行李箱、主题套装、音效 / 音乐 / 震动 */
   #home { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 13, 20, .86); z-index: 20; }
   #home .panel { width: min(420px, 92vw); display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #1a2230; border: 1px solid #2c3949; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
   #home h1 { margin: 0; font-size: 30px; letter-spacing: 4px; }
@@ -172,6 +172,7 @@
       <div id="homeThemes" class="row"></div>
       <div class="row toggles">
         <label><input type="checkbox" id="tglSfx"> 音效</label>
+        <label><input type="checkbox" id="tglMusic"> 音乐</label>
         <label><input type="checkbox" id="tglVib"> 震动</label>
       </div>
       <button id="homeClose">回到箱子</button>
