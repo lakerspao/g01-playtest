@@ -27,7 +27,7 @@
     border: 1px solid rgba(255, 255, 255, .18); background: rgba(24, 30, 42, .72); color: #e8edf5; }
   #devbar { display: none; gap: 6px; }
   body.dev #devbar { display: flex; }
-  body.clean #hud, body.clean #topbar, body.clean #slotHint, body.clean #toast { display: none; }
+  body.clean #hud, body.clean #topbar, body.clean #slotHint, body.clean #toast, body.clean #rackRow { display: none; }
 
   #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8; }
   #toast { position: absolute; left: 50%; top: 40%; transform: translate(-50%, 0); padding: 8px 14px; border-radius: 10px;
@@ -43,6 +43,16 @@
   #chips { position: absolute; inset: 0; pointer-events: none; }
   #fly { position: absolute; inset: 0; pointer-events: none; }
   .pt { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; z-index: 6; }
+
+  /* 暂存架（RESCUE-1）：槽位栏上方一行架格；抽上来的物品以 2D 底片停靠（.rchip 跟 .chip 同一套图标），点按 = 收、拖回箱面 = 放回；架满被拒整行抖 */
+  #rackRow { position: relative; display: flex; justify-content: center; align-items: center; gap: 8px; height: 40px; margin-bottom: 8px; }
+  #rackLabel { font-size: 12px; color: #8494ab; letter-spacing: 1px; }
+  #rackCells { position: relative; display: flex; gap: 6px; height: 40px; }
+  .rcell { width: 40px; height: 40px; border: 2px dashed #46546a; border-radius: 12px; background: #151c27; flex: none; }
+  .rchip { pointer-events: auto; cursor: pointer; touch-action: none; z-index: 3; }
+  .rchip.drag { transition: none; z-index: 7; scale: 1.15; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), inset 0 2px 0 rgba(255, 255, 255, .22), 0 8px 18px rgba(0, 0, 0, .55); }
+  #rackRow.shake { animation: rackshake .32s ease-in-out; }
+  @keyframes rackshake { 0%, 100% { translate: 0 0; } 20% { translate: -7px 0; } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 4px 0; } }
 
   /* 槽位底片 / 飞行物 = 2D 图标：身份色打底 + CSS 画的招牌细节（只在托盘 / 飞入时；堆里靠颜色 + 剪影）*/
   .chip, .fly { position: absolute; left: 0; top: 0; background-color: var(--col); will-change: transform;
@@ -110,6 +120,10 @@
   #ovBtnRow { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   #ovBtn { margin-top: 12px; font-size: 18px; padding: 10px 30px; border-radius: 999px; border: 0; background: #ff9f43; color: #1d2430; font-weight: 700; cursor: pointer; }
   #ovShare, #ovBtn2 { margin-top: 12px; font: inherit; font-size: 16px; padding: 10px 20px; border-radius: 999px; border: 2px solid #ff9f43; background: transparent; color: #ffb770; font-weight: 700; cursor: pointer; }
+  /* 章节卡（RESCUE-1）：每章第一关前的纯文字卡，复用结算层——口号 + 章名 + 「出发」 */
+  #overlay.card { background: rgba(12, 16, 24, .86); }
+  #overlay.card #ovTitle { font-size: 36px; letter-spacing: 2px; line-height: 1.3; text-align: center; padding: 0 20px; }
+  #overlay.card #ovSub { font-size: 17px; color: #d8e1ee; }
 
   /* 主页：关卡入口（带失败徽章）、每日行李箱、主题套装、音效 / 音乐 / 震动 */
   #home { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 13, 20, .86); z-index: 20; }
@@ -148,6 +162,10 @@
   <div id="flash"></div>
   <div id="toast"></div>
   <div id="slotbar">
+    <div id="rackRow" class="hidden">
+      <span id="rackLabel">暂存架</span>
+      <div id="rackCells"></div>
+    </div>
     <div id="slotRow">
       <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
       <div id="chips"></div>
