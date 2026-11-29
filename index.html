@@ -25,7 +25,12 @@
   #topbar { position: absolute; left: 10px; top: 66px; display: flex; gap: 6px; }
   #topbar button { font: 13px system-ui, -apple-system, "PingFang SC", sans-serif; padding: 5px 10px; border-radius: 999px; cursor: pointer;
     border: 1px solid rgba(255, 255, 255, .18); background: rgba(24, 30, 42, .72); color: #e8edf5; }
+  /* 突变徽标（EXPEDITION §1.1）：关内顶部 #mutBar 常驻本关突变名，选关页每个关卡入口上同一枚 .mut；文案由 ui.setMuts / showHome 从 levels.MUT_NAME 取（窄槽 / 颠簸 / 雾锁 / 封架） */
+  #mutBar { display: flex; gap: 6px; align-items: center; }
+  .mut { font: 12px/1 system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; padding: 6px 9px; border-radius: 999px; letter-spacing: 1px; flex: none;
+    color: #1d2430; background: #ffd27a; border: 1px solid rgba(0, 0, 0, .25); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .18); }
   #devbar { display: none; gap: 6px; }
+  .mut.boss { color: #fff; background: #e5484d; font-weight: 700; } /* Boss 关标记（EXPEDITION-DESIGN §2.2）：红胶囊，排在突变徽标前 */
   body.dev #devbar { display: flex; }
   body.clean #hud, body.clean #topbar, body.clean #slotHint, body.clean #toast, body.clean #rackRow, body.clean #propRow, body.clean #stashRow, body.clean #combo { display: none; }
 
@@ -47,6 +52,9 @@
   /* 暂存架（RESCUE-1）：槽位栏上方一行架格；抽上来的物品以 2D 底片停靠（.rchip 跟 .chip 同一套图标），点按 = 收、拖回箱面 = 放回；架满被拒整行抖 */
   #rackRow { position: relative; display: flex; justify-content: center; align-items: center; gap: 8px; height: 40px; margin-bottom: 8px; }
   #rackLabel { font-size: 12px; color: #8494ab; letter-spacing: 1px; }
+  /* 锁架封存态（EXPEDITION §1.5）：有效架格 0 时整行不隐藏，标签改「暂存架 · 封存」亮成警示胶囊、无架格——玩家看得到架被封，拖拽被拒时抖的就是这行 */
+  #rackRow.sealed #rackLabel { color: #ff9f43; border: 1px dashed #ff9f43; border-radius: 999px; padding: 4px 12px; background: rgba(255, 159, 67, .08); }
+  #rackRow.sealed #rackCells { display: none; }
   #rackCells { position: relative; display: flex; gap: 6px; height: 40px; }
   .rcell { width: 40px; height: 40px; border: 2px dashed #46546a; border-radius: 12px; background: #151c27; flex: none; }
   .rchip { pointer-events: auto; cursor: pointer; touch-action: none; z-index: 3; }
@@ -189,6 +197,7 @@
   #home .lv b { font-size: 15px; }
   #home .lv span { font-size: 12px; color: #aab7c9; }
   #home .lv em { font-style: normal; font-size: 11px; color: #ffd27a; }
+  #home .lv .mut { font-size: 11px; padding: 2px 7px; align-self: flex-start; margin-top: 2px; } /* 选关页突变徽标（EXPEDITION §1.1）：同 .mut 胶囊，小一号 */
   #home .wide { display: flex; flex-direction: column; gap: 2px; }
   #home .wide span { font-size: 12px; color: #aab7c9; }
   #home .toggles label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
@@ -203,6 +212,7 @@
   <div id="hud"><div id="hud1"></div><div id="hud2"></div></div>
   <div id="topbar">
     <button id="btnHome" aria-label="主页">☰ 主页</button>
+    <div id="mutBar" class="hidden"></div> <!-- 关内顶部突变徽标（EXPEDITION §1.1）；无突变整条隐藏 -->
     <span id="devbar">
       <button id="btnRestart">重开</button>
       <button id="btnNext">下一关</button>
