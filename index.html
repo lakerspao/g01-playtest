@@ -59,6 +59,7 @@
   .rcell { width: 40px; height: 40px; border: 2px dashed #ffb7d5; border-radius: 12px; background: #ffe4ee; flex: none; }
   .rchip { pointer-events: auto; cursor: pointer; touch-action: none; z-index: 3; }
   .rchip.drag { transition: none; z-index: 7; scale: 1.15; box-shadow: inset 0 -4px 0 rgba(91, 74, 104, .18), inset 0 2px 0 rgba(255, 255, 255, .4), 0 8px 18px rgba(91, 74, 104, .35); }
+  .rchip.pic.drag { box-shadow: 0 8px 18px rgba(91, 74, 104, .35); } /* 真图底片没有盒子内阴影，拖起只留外投影（C-PIC） */
   #rackRow.shake { animation: rackshake .32s ease-in-out; }
   @keyframes rackshake { 0%, 100% { translate: 0 0; } 20% { translate: -7px 0; } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 4px 0; } }
 
@@ -141,6 +142,12 @@
   [data-type="toy"] { border-radius: 44% 44% 40% 40%; background: radial-gradient(ellipse 26% 18% at 50% 64%, #fff6ec 0 100%, transparent 100%), var(--col); }
   [data-type="toy"]::before, [data-type="toy"]::after { top: -10%; width: 28%; height: 28%; border-radius: 50%; background: var(--col); } /* 耳朵 */
   [data-type="toy"]::before { left: 4%; } [data-type="toy"]::after { right: 4%; }
+  /* C-PIC 托盘真图（C-ORDER-PICFULL 第 2 项）：底片 / 飞行物改用 assets/items/<id>.png 真图（ui.chipStyle 写 background-image），
+     图 contain 居中进原尺寸盒子、盒子尺寸与排布不变；.pic 关掉身份色打底 / 内阴影 / 上面的 CSS 招牌细节（::before / ::after），
+     改一圈柔和投影；hitflash / clearing / pop 等动画照旧 */
+  .chip.pic, .fly.pic { background-color: transparent; background-repeat: no-repeat; background-position: center; background-size: contain;
+    box-shadow: none; filter: drop-shadow(0 2px 2px rgba(91, 74, 104, .18)); }
+  .chip.pic::before, .chip.pic::after, .fly.pic::before, .fly.pic::after { content: none; }
   #slotHint { text-align: center; font-size: 13px; line-height: 1.4; color: #8a7a96; margin-top: 6px; min-height: 18px; }
 
   /* 结算层：爆箱整屏压暗；通关只压暗上方一条，合盖后的箱子要留在画面里 */
