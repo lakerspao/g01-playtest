@@ -36,7 +36,7 @@
 
   #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8; }
   #toast { position: absolute; left: 50%; top: 40%; transform: translate(-50%, 0); padding: 8px 14px; border-radius: 10px;
-    background: rgba(91, 74, 104, .9); color: #fff6ec; font-size: 15px; opacity: 0; transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; z-index: 9; }
+    background: rgba(91, 74, 104, .9); color: #fff6ec; font-size: 15px; opacity: 0; transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; z-index: 25; } /* C-DAILY：抬到 #home(20) / #daily(21) 之上、#ad(30) 之下——面板开着时的签到 / 领奖 / 冷却提示要看得见 */
   #toast.show { opacity: 1; transform: translate(-50%, -8px); }
 
   /* 底部槽位栏：品牌色只出现在沿口一条线，槽位挖空成深色 */
@@ -205,9 +205,52 @@
   #home .lv span { font-size: 12px; color: #8a7a96; }
   #home .lv em { font-style: normal; font-size: 11px; color: #e0a030; }
   #home .lv .mut { font-size: 11px; padding: 2px 7px; align-self: flex-start; margin-top: 2px; } /* 选关页突变徽标（EXPEDITION §1.1）：同 .mut 胶囊，小一号 */
-  #home .wide { display: flex; flex-direction: column; gap: 2px; }
+  #home .wide { display: flex; flex-direction: column; gap: 2px; position: relative; }
   #home .wide span { font-size: 12px; color: #8a7a96; }
+  #home .wide.dot::after { content: ''; position: absolute; top: 12px; right: 14px; width: 10px; height: 10px; border-radius: 50%; background: #e07a1f; box-shadow: 0 0 0 3px #ffe4ee; } /* C-DAILY 红点 */
   #home .toggles label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+  /* 每日面板（C-DAILY）：与主页同款奶油面板，三段 .dsec 卡片 */
+  #daily { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(91, 74, 104, .45); z-index: 21; }
+  #daily .panel { width: min(420px, 92vw); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #fff6ec; border: 1px solid #f3d9e3; box-shadow: 0 18px 50px rgba(91, 74, 104, .35); color: #5b4a68; }
+  #daily h1 { margin: 0; font-size: 26px; letter-spacing: 3px; }
+  #daily .sub { margin: 0; color: #8a7a96; font-size: 13px; }
+  #daily .dsec { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: #ffffff; border: 1px solid #f3d9e3; }
+  #daily .dsec > b { font-size: 15px; }
+  #daily .dsec > span { font-size: 12px; color: #8a7a96; }
+  #daily button { font: inherit; font-size: 14px; color: #5b4a68; background: #ffffff; border: 1px solid #e8cfd9; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: center; }
+  #daily button.act { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 700; }
+  #daily button:disabled { opacity: .55; cursor: default; }
+  #daily .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  #daily .row button { flex: 1 1 45%; }
+  #daily .mini { font-size: 12px; color: #8a7a96; }
+  #daily .board { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  #daily .brow { display: flex; justify-content: space-between; padding: 3px 8px; border-radius: 8px; }
+  #daily .brow:first-child { background: #fff0f6; font-weight: 700; }
+  #daily .brow .ok { color: #3a9d6e; }
+  #daily .note { font-size: 11px; color: #a394ad; }
+  #daily .cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  #daily .cell { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 10px; background: #fff0f6; border: 2px solid transparent; font-size: 10px; text-align: center; line-height: 1.2; }
+  #daily .cell i { font-style: normal; color: #8a7a96; white-space: nowrap; font-size: 9px; } /* 视觉双环第 3 轮：390 宽下 7 格各约 39 px，「第 N 天」10 px 折成两行 → 9 px + 不折行 */
+  #daily .cell em { font-style: normal; color: #5b4a68; }
+  #daily .cell.done { opacity: .55; }
+  #daily .cell.done::after { content: '✓'; color: #3a9d6e; font-weight: 700; }
+  #daily .cell.cur { border-color: var(--brand); background: #ffe4ee; }
+  #daily .cell.got { border-color: #3a9d6e; }
+  #daily .tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  #daily .tasks li { display: flex; gap: 8px; align-items: baseline; padding: 4px 8px; border-radius: 8px; }
+  #daily .tasks li.done { background: #e9f7ef; }
+  #daily .tasks .nm { flex: 1; }
+  #daily .tasks .pg { color: #8a7a96; font-size: 12px; }
+  #daily .tasks .pt { color: #e07a1f; font-weight: 700; }
+  #daily .tasks li.done .pt::before { content: '✓ '; color: #3a9d6e; }
+  #daily .tiers { display: flex; gap: 6px; }
+  #daily .tier { flex: 1; display: flex; flex-direction: column; gap: 4px; align-items: center; padding: 8px 4px; border-radius: 12px; background: #fff0f6; font-size: 12px; text-align: center; }
+  #daily .tier i { font-style: normal; font-weight: 700; }
+  #daily .tier em { font-style: normal; color: #8a7a96; line-height: 1.25; }
+  #daily .tier.reach { background: #ffe4ee; }
+  #daily .tier.got > i, #daily .tier.got > em { opacity: .6; } /* 已领：只淡化档位文字，按钮不淡化（整卡 opacity 会把「已领 ✓」的白字淡进粉底里看不清——视觉双环第 3 轮） */
+  #daily .tier:not(.reach) button, #daily .tier.got button { opacity: 1; background: #ffffff; color: #a394ad; border-color: #e8cfd9; } /* 未达成 / 已领 = 白底灰字（不可点）；只有可点的「领取」用品牌色 */
+  #daily .alldone { padding: 8px; border-radius: 10px; background: #e9f7ef; color: #3a9d6e; text-align: center; font-weight: 700; font-size: 14px; }
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -270,6 +313,7 @@
       <p class="sub" id="homeStreak"></p>
       <div id="homeLevels"></div>
       <button id="homeDaily" class="wide"></button>
+      <button id="homeTasks" class="wide"></button> <!-- C-DAILY：签到 · 每日任务入口（.dot 红点 = 今天没签 / 有档位可领） -->
       <div id="homeThemes" class="row"></div>
       <div class="row toggles">
         <label><input type="checkbox" id="tglSfx"> 音效</label>
@@ -278,6 +322,10 @@
       </div>
       <button id="homeClose">回到箱子</button>
     </div>
+  </div>
+  <!-- 每日面板（C-DAILY）：今日挑战 / 签到 / 每日任务三段，内容由 ui.showDailyPanel 画（关闭按钮也由它画） -->
+  <div id="daily" class="hidden" role="dialog" aria-label="每日">
+    <div class="panel"></div>
   </div>
   <!-- 激励视频占位层（FUN-PACK 2）：试玩构建模拟「看完 / 没看完」，真广告接入在 src/ads.js 预留 -->
   <div id="ad" class="hidden" role="dialog" aria-label="广告">
