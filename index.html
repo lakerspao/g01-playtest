@@ -153,11 +153,30 @@
   /* 结算层：爆箱整屏压暗；通关只压暗上方一条，合盖后的箱子要留在画面里 */
   #overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
     background: rgba(91, 74, 104, .72); color: #fff6ec; z-index: 10; }
-  #overlay.win { justify-content: flex-start; padding-top: 11%; gap: 8px;
-    background: linear-gradient(180deg, rgba(91, 74, 104, .8) 0%, rgba(91, 74, 104, .55) 34%, rgba(91, 74, 104, 0) 58%); }
+  #overlay.win { justify-content: flex-start; padding-top: 7%; gap: 8px;
+    background: linear-gradient(180deg, rgba(91, 74, 104, .84) 0%, rgba(91, 74, 104, .62) 42%, rgba(91, 74, 104, 0) 68%); }
   #ovTitle { font-size: 44px; font-weight: 800; letter-spacing: 3px; }
   #ovSub { font-size: 15px; color: #f3e6f0; text-align: center; padding: 0 16px; }
   #ovBadge .badge { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: #f3e6f0; }
+  /* C-STARS 胜局三星评定卡（挂在 #ovBadge，不动败局 failBadge） */
+  #ovBadge .starCard { width: min(350px, 88vw); display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px;
+    background: rgba(255, 246, 236, .93); color: #5b4a68; border: 1px solid #f3d9e3; box-shadow: 0 8px 24px rgba(91, 74, 104, .28); }
+  #ovBadge .starHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #ovBadge .starGlyphs { font-size: 24px; letter-spacing: 4px; color: #e8a428; line-height: 1; }
+  #ovBadge .starMeta { font-size: 12px; color: #8a7a96; font-weight: 700; }
+  #ovBadge .starMeta.newBest { color: #d97706; }
+  #ovBadge .starDims { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+  #ovBadge .starRow { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 8px; background: #fff0f6; }
+  #ovBadge .starRow.s3 { background: #e9f7ef; }
+  #ovBadge .starRow.s2 { background: #fff6e0; }
+  #ovBadge .starRow .ico { font-size: 13px; color: #c7b6d0; flex: none; }
+  #ovBadge .starRow.s3 .ico { color: #e8a428; }
+  #ovBadge .starRow .val { font-weight: 700; color: #5b4a68; flex: none; }
+  #ovBadge .starRow .ref { font-size: 11px; color: #8a7a96; flex: 1; text-align: right; white-space: nowrap; }
+  #ovBadge .starRow .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; flex: none; background: rgba(91, 74, 104, .1); color: #8a7a96; }
+  #ovBadge .starRow.s3 .tag { background: #3a9d6e; color: #fff; }
+  #ovBadge .starRow.s2 .tag { background: #f5b942; color: #5b4a68; }
+  #ovBadge .achUnlock { margin-top: 6px; padding: 4px 12px; border-radius: 999px; background: #ffd27a; color: #5b4a68; font-size: 12px; font-weight: 700; text-align: center; }
   .medals { display: flex; gap: 6px; }
   .medal { padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(255, 246, 236, .5); color: #e0d3ea; font-weight: 700; font-size: 12px; }
   .medal.on { background: #ffd27a; border-color: #ffd27a; color: #5b4a68; }
@@ -185,7 +204,7 @@
 
   /* 主页：关卡入口（带失败徽章）、每日行李箱、主题套装、音效 / 音乐 / 震动 */
   #home { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(91, 74, 104, .45); z-index: 20; }
-  #home .panel { width: min(420px, 92vw); display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #fff6ec; border: 1px solid #f3d9e3; box-shadow: 0 18px 50px rgba(91, 74, 104, .35); }
+  #home .panel { width: min(420px, 92vw); max-height: 94vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #fff6ec; border: 1px solid #f3d9e3; box-shadow: 0 18px 50px rgba(91, 74, 104, .35); }
   #home h1 { margin: 0; font-size: 30px; letter-spacing: 4px; }
   #home .sub { margin: 0; color: #8a7a96; font-size: 14px; }
   #home .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -204,6 +223,8 @@
   #home .lv b { font-size: 15px; }
   #home .lv span { font-size: 12px; color: #8a7a96; }
   #home .lv em { font-style: normal; font-size: 11px; color: #e0a030; }
+  #home .lv .stars { font-size: 12px; letter-spacing: 1px; color: #c9b8d4; line-height: 1.1; margin-top: 1px; }
+  #home .lv .stars.on { color: #e8a428; }
   #home .lv .mut { font-size: 11px; padding: 2px 7px; align-self: flex-start; margin-top: 2px; } /* 选关页突变徽标（EXPEDITION §1.1）：同 .mut 胶囊，小一号 */
   #home .wide { display: flex; flex-direction: column; gap: 2px; position: relative; }
   #home .wide span { font-size: 12px; color: #8a7a96; }
@@ -251,6 +272,28 @@
   #daily .tier.got > i, #daily .tier.got > em { opacity: .6; } /* 已领：只淡化档位文字，按钮不淡化（整卡 opacity 会把「已领 ✓」的白字淡进粉底里看不清——视觉双环第 3 轮） */
   #daily .tier:not(.reach) button, #daily .tier.got button { opacity: 1; background: #ffffff; color: #a394ad; border-color: #e8cfd9; } /* 未达成 / 已领 = 白底灰字（不可点）；只有可点的「领取」用品牌色 */
   #daily .alldone { padding: 8px; border-radius: 10px; background: #e9f7ef; color: #3a9d6e; text-align: center; font-weight: 700; font-size: 14px; }
+  /* 成就面板（C-STARS）：参照 #daily 同款奶油面板，只展示纪念、不发奖励 */
+  #ach { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(91, 74, 104, .45); z-index: 21; }
+  #ach .panel { width: min(420px, 92vw); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #fff6ec; border: 1px solid #f3d9e3; box-shadow: 0 18px 50px rgba(91, 74, 104, .35); color: #5b4a68; }
+  #ach h1 { margin: 0; font-size: 26px; letter-spacing: 3px; }
+  #ach .sub { margin: 0; color: #8a7a96; font-size: 13px; }
+  #ach .achSum { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #ffffff; border: 1px solid #f3d9e3; font-size: 13px; }
+  #ach .achSum b { font-size: 15px; color: #5b4a68; }
+  #ach .achSum span { color: #e0a030; font-weight: 700; }
+  #ach .achList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  #ach .achItem { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #ffffff; border: 1px solid #f3d9e3; }
+  #ach .achItem.unlocked { background: #e9f7ef; border-color: #b7e4ca; }
+  #ach .achItem.placeholder { background: #faf5f9; border-style: dashed; opacity: .78; }
+  #ach .achMark { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; font-size: 13px; font-weight: 700; background: #f3e6f0; color: #a394ad; }
+  #ach .achItem.unlocked .achMark { background: #3a9d6e; color: #fff; }
+  #ach .achBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  #ach .achBody b { font-size: 14px; color: #5b4a68; }
+  #ach .achBody span { font-size: 12px; color: #8a7a96; line-height: 1.35; }
+  #ach .achSide { flex: none; text-align: right; font-size: 11px; color: #8a7a96; white-space: nowrap; }
+  #ach .achItem.unlocked .achSide { color: #3a9d6e; font-weight: 700; }
+  #ach .achPill { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ede3f2; color: #8a7a96; font-size: 10px; font-weight: 700; }
+  #ach .note { font-size: 11px; color: #a394ad; text-align: center; }
+  #ach button { font: inherit; font-size: 14px; color: #5b4a68; background: #ffffff; border: 1px solid #e8cfd9; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: center; }
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -314,6 +357,7 @@
       <div id="homeLevels"></div>
       <button id="homeDaily" class="wide"></button>
       <button id="homeTasks" class="wide"></button> <!-- C-DAILY：签到 · 每日任务入口（.dot 红点 = 今天没签 / 有档位可领） -->
+      <button id="homeAch" class="wide"></button> <!-- C-STARS：成就入口（只展示与纪念，不发奖励） -->
       <div id="homeThemes" class="row"></div>
       <div class="row toggles">
         <label><input type="checkbox" id="tglSfx"> 音效</label>
@@ -325,6 +369,10 @@
   </div>
   <!-- 每日面板（C-DAILY）：今日挑战 / 签到 / 每日任务三段，内容由 ui.showDailyPanel 画（关闭按钮也由它画） -->
   <div id="daily" class="hidden" role="dialog" aria-label="每日">
+    <div class="panel"></div>
+  </div>
+  <!-- 成就面板（C-STARS）：已解锁显形 + 达成日期，未解锁显条件文案；只展示与纪念，不发任何奖励 -->
+  <div id="ach" class="hidden" role="dialog" aria-label="成就">
     <div class="panel"></div>
   </div>
   <!-- 激励视频占位层（FUN-PACK 2）：试玩构建模拟「看完 / 没看完」，真广告接入在 src/ads.js 预留 -->
