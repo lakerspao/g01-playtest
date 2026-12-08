@@ -32,7 +32,7 @@
   #devbar { display: none; gap: 6px; }
   .mut.boss { color: #fff; background: #e5484d; font-weight: 700; } /* Boss 关标记（EXPEDITION-DESIGN §2.2）：红胶囊，排在突变徽标前 */
   body.dev #devbar { display: flex; }
-  body.clean #hud, body.clean #topbar, body.clean #slotHint, body.clean #toast, body.clean #rackRow, body.clean #propRow, body.clean #stashRow, body.clean #combo { display: none; }
+  body.clean #hud, body.clean #topbar, body.clean #slotHint, body.clean #toast, body.clean #rackRow, body.clean #propRow, body.clean #stashRow, body.clean #combo, body.clean #critterHud, body.clean #critterTeach, body.clean #btnCritterCard { display: none; }
 
   #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8; }
   #toast { position: absolute; left: 50%; top: 40%; transform: translate(-50%, 0); padding: 8px 14px; border-radius: 10px;
@@ -294,6 +294,68 @@
   #ach .achPill { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ede3f2; color: #8a7a96; font-size: 10px; font-weight: 700; }
   #ach .note { font-size: 11px; color: #a394ad; text-align: center; }
   #ach button { font: inherit; font-size: 14px; color: #5b4a68; background: #ffffff; border: 1px solid #e8cfd9; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: center; }
+
+  /* 午睡猫试点 UI（关 flag 或非挂接关全隐藏，严格守 STYLE-PRESET §3 粉彩色板 + #5B4A68 柔紫灰描边） */
+  #btnCritterCard { background: #fff3bf !important; border-color: rgba(91, 74, 104, .28) !important; font-weight: 700; }
+  #critterHud { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 6; transform: translate(-50%, -100%); will-change: transform; }
+  .cbubble { position: relative; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: #fff6ec; border: 2.5px solid #5b4a68; box-shadow: 0 0 0 3px #fff6ec, 0 4px 12px rgba(91, 74, 104, .22); transition: background-color .2s, border-color .2s; }
+  .cbubble::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 10px; height: 10px; background: inherit;
+    border-right: 2.5px solid #5b4a68; border-bottom: 2.5px solid #5b4a68; transform: translateX(-50%) rotate(45deg); }
+  .cbubble svg { position: absolute; inset: -4px; width: 50px; height: 50px; transform: rotate(-90deg); pointer-events: none; }
+  .cbubble .cring-bg { fill: none; stroke: rgba(91, 74, 104, .12); stroke-width: 3.5; }
+  .cbubble .cring-fg { fill: none; stroke: #a8e6cf; stroke-width: 3.8; stroke-linecap: round; transition: stroke-dashoffset .12s linear, stroke .2s; }
+  .cbubble .cico { position: relative; z-index: 1; font-size: 20px; line-height: 1; }
+  .cbubble.tier-happy { background: #fff3bf; }
+  .cbubble.tier-happy .cring-fg { stroke: #f2b84b; }
+  .cbubble.tier-calm { background: #fff6ec; }
+  .cbubble.tier-calm .cring-fg { stroke: #8fd9be; }
+  .cbubble.tier-gloomy { background: #d0bfff; animation: critterPulse 0.833s ease-in-out infinite; }
+  .cbubble.tier-gloomy .cring-fg { stroke: #7d68a6; }
+  .cbubble.tier-empty { background: #ffd8a8; border-color: #d96b52; animation: critterPulse 0.65s ease-in-out infinite; }
+  .cbubble.tier-empty .cring-fg { stroke: #e06d53; }
+  @keyframes critterPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .czzz { position: absolute; right: -26px; top: -10px; font-size: 13px; font-weight: 800; color: #5b4a68; background: #fff6ec;
+    border: 1.5px solid #5b4a68; border-radius: 999px; padding: 1px 6px; box-shadow: 0 2px 6px rgba(91, 74, 104, .18); animation: critterFloat 1.6s ease-in-out infinite; }
+  .calert { position: absolute; left: -18px; top: -10px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: #5b4a68; background: #fff3bf; border: 2px solid #5b4a68; animation: critterPulse .55s ease-in-out infinite; }
+  @keyframes critterFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .cfx { position: absolute; left: 50%; top: 0; pointer-events: none; font-size: 18px; font-weight: 800; color: #f06a9a;
+    text-shadow: 0 1px 0 #fff6ec; animation: cfxRise .85s ease-out forwards; }
+  .cfx.zzz { color: #5b4a68; font-size: 15px; }
+  @keyframes cfxRise { 0% { opacity: 1; transform: translate(-50%, 0) scale(.85); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -44px) scale(1.2); } }
+  #critterTeach { position: absolute; left: 50%; bottom: 168px; transform: translateX(-50%); max-width: min(360px, 88vw); padding: 9px 16px; border-radius: 999px;
+    background: #fff6ec; color: #5b4a68; border: 2px solid #5b4a68; box-shadow: 0 0 0 3px #fff6ec, 0 6px 18px rgba(91, 74, 104, .22);
+    font-size: 14px; font-weight: 700; text-align: center; pointer-events: none; z-index: 9; white-space: nowrap; }
+
+  /* 一格漫画介绍卡（独立绘本明信片弹层，竖屏 540×960 一屏全览不滚动，一点即关） */
+  #critterCard { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(91, 74, 104, .58); z-index: 24; cursor: pointer; padding: 14px; }
+  #critterCard .ccBox { width: min(368px, 90vw); display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 14px; border-radius: 22px;
+    background: #fff6ec; color: #5b4a68; border: 3px solid #5b4a68; box-shadow: 0 0 0 4px #fff6ec, 0 16px 40px rgba(91, 74, 104, .34); }
+  #critterCard .ccFrame { width: 100%; aspect-ratio: 11 / 6.5; border-radius: 16px; overflow: hidden; background: #ffeef4;
+    border: 2.5px solid #5b4a68; box-shadow: inset 0 0 0 3px #fff6ec; }
+  #critterCardArt { width: 100%; height: 100%; display: block; }
+  #critterCard .ccHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #critterCard .ccName { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 800; letter-spacing: 1px; color: #5b4a68; }
+  #critterCard .ccTag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ffd8a8; color: #5b4a68; border: 1.5px solid rgba(91, 74, 104, .22); }
+  #critterCard .ccQuote { padding: 7px 11px; border-radius: 12px; background: #fff3bf; border: 1.5px dashed rgba(91, 74, 104, .28);
+    font-size: 14px; font-weight: 700; font-style: italic; color: #5b4a68; text-align: center; }
+  #critterCard .ccRow { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px; font-size: 13.5px; line-height: 1.4; }
+  #critterCard .ccRow.mech { background: #ffefe2; }
+  #critterCard .ccRow.cnt { background: #e8f8f1; }
+  #critterCard .ccRow i { font-style: normal; font-size: 16px; flex: none; }
+  #critterCardBtn { margin-top: 2px; font: inherit; font-size: 16px; font-weight: 800; padding: 10px 24px; border-radius: 999px; cursor: pointer;
+    border: 2px solid #5b4a68; background: #ffb7d5; color: #5b4a68; box-shadow: inset 0 -3px 0 rgba(91, 74, 104, .16); }
+
+  /* 胜局交友绘本爪印盖章条 + 主页偷渡客试点占位卡 */
+  #ovBadge .critterFriendStamp { margin-top: 6px; padding: 6px 14px; border-radius: 999px; background: #fff3bf; color: #5b4a68;
+    border: 2px solid #5b4a68; box-shadow: 0 0 0 2px #fff6ec; font-size: 13px; font-weight: 800; text-align: center; }
+  #homeCritter { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px;
+    background: #fff9f2; border: 1.5px dashed #f0b6cc; color: #5b4a68; }
+  #homeCritter .hcInfo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  #homeCritter .hcInfo b { font-size: 14px; }
+  #homeCritter .hcInfo span { font-size: 11.5px; color: #8a7a96; }
+  #homeCritter button { flex: none; padding: 6px 10px; font-size: 12px; font-weight: 700; border-radius: 999px; background: #ffb7d5; border-color: #e8a4c0; }
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -305,6 +367,7 @@
   <div id="hud"><div id="hud1"></div><div id="hud2"></div></div>
   <div id="topbar">
     <button id="btnHome" aria-label="主页">☰ 主页</button>
+    <button id="btnCritterCard" class="hidden" aria-label="午睡猫介绍卡">🐱 午睡猫</button>
     <div id="mutBar" class="hidden"></div> <!-- 关内顶部突变徽标（EXPEDITION §1.1）；无突变整条隐藏 -->
     <span id="devbar">
       <button id="btnRestart">重开</button>
@@ -313,6 +376,16 @@
     </span>
   </div>
   <div id="flash"></div>
+  <div id="critterHud" class="hidden" aria-hidden="true">
+    <div class="cbubble tier-calm" id="critterBubble">
+      <svg viewBox="0 0 50 50"><circle class="cring-bg" cx="25" cy="25" r="21"></circle><circle class="cring-fg" id="critterRing" cx="25" cy="25" r="21" stroke-dasharray="131.95" stroke-dashoffset="26"></circle></svg>
+      <span class="cico" id="critterIco">☀️</span>
+      <span class="czzz hidden" id="critterZzz">Zzz</span>
+      <span class="calert hidden" id="critterAlert">!</span>
+    </div>
+    <div id="critterFx"></div>
+  </div>
+  <div id="critterTeach" class="hidden"></div>
   <div id="toast"></div>
   <div id="combo"><small>连击</small><span id="comboN">×2</span></div>
   <div id="slotbar">
@@ -358,6 +431,7 @@
       <button id="homeDaily" class="wide"></button>
       <button id="homeTasks" class="wide"></button> <!-- C-DAILY：签到 · 每日任务入口（.dot 红点 = 今天没签 / 有档位可领） -->
       <button id="homeAch" class="wide"></button> <!-- C-STARS：成就入口（只展示与纪念，不发奖励） -->
+      <div id="homeCritter" class="hidden"></div> <!-- 午睡猫试点：偷渡客收集占位行（三期迁入手帐） -->
       <div id="homeThemes" class="row"></div>
       <div class="row toggles">
         <label><input type="checkbox" id="tglSfx"> 音效</label>
@@ -374,6 +448,20 @@
   <!-- 成就面板（C-STARS）：已解锁显形 + 达成日期，未解锁显条件文案；只展示与纪念，不发任何奖励 -->
   <div id="ach" class="hidden" role="dialog" aria-label="成就">
     <div class="panel"></div>
+  </div>
+  <!-- 一格漫画介绍卡（午睡猫试点：五段式绘本明信片，一点即关） -->
+  <div id="critterCard" class="hidden" role="dialog" aria-label="午睡猫介绍卡">
+    <div class="ccBox">
+      <div class="ccFrame"><canvas id="critterCardArt" width="440" height="260"></canvas></div>
+      <div class="ccHead">
+        <div class="ccName"><span>🐾</span><span id="ccNameText">午睡猫</span></div>
+        <span class="ccTag" id="ccTagText">爱打盹</span>
+      </div>
+      <div class="ccQuote" id="ccQuoteText">「哪儿暖和，哪儿就是我的小床！」</div>
+      <div class="ccRow mech"><i>☁️</i><span id="ccMechText">不理它会趴上行李打盹，压住拿不走。</span></div>
+      <div class="ccRow cnt"><i>✨</i><span id="ccCntText">多摸摸它，或在旁边凑三吵醒它让路。</span></div>
+      <button id="critterCardBtn" type="button">知道啦</button>
+    </div>
   </div>
   <!-- 激励视频占位层（FUN-PACK 2）：试玩构建模拟「看完 / 没看完」，真广告接入在 src/ads.js 预留 -->
   <div id="ad" class="hidden" role="dialog" aria-label="广告">
