@@ -736,6 +736,77 @@
 
   /* v6.2 面板子项不许被 flex 压缩（地图皮肤贴纸被压扁修复） */
   #mapbook .panel>*,#pet .panel>*,#season .panel>*,#daily .panel>*,#ach .panel>*{flex:none}
+
+  /* v6.3 皮肤/装扮切换可见：地图页箱体预览（当前皮肤色+装扮上箱）+同色小箱贴纸 */
+  .casePreview{display:flex;align-items:center;gap:16px;background:rgba(255,250,240,.92);
+    border:2.5px solid #fff;border-radius:24px;padding:14px 18px;box-shadow:0 10px 24px rgba(150,100,130,.16)}
+  .caseBox{position:relative;flex:none;width:118px;height:88px;border-radius:16px;background:var(--shell);
+    border:3px solid #fffaf0;box-shadow:0 8px 18px rgba(150,100,130,.3),inset 0 -10px 0 rgba(0,0,0,.06);
+    animation:casePop .45s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes casePop{0%{transform:scale(.82) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+  .caseBox .caseHandle{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:44px;height:16px;
+    border:6px solid var(--paw);border-bottom:none;border-radius:14px 14px 0 0}
+  .caseBox .caseStrap{position:absolute;top:0;bottom:0;width:12px;background:#fff6ec;opacity:.9}
+  .caseBox .caseStrap.s1{left:20px}.caseBox .caseStrap.s2{right:20px}
+  .caseBox .casePaw{position:absolute;right:8px;bottom:6px;font-style:normal;font-size:20px;opacity:.85}
+  .caseBox .caseDress{position:absolute;font-style:normal;font-size:40px;line-height:1;
+    filter:drop-shadow(0 3px 3px rgba(120,70,100,.35))}
+  .caseBox .caseDress.dress_scarf{left:50%;top:-24px;transform:translateX(-50%)}
+  .caseBox .caseDress.dress_hat{left:-16px;top:-30px;transform:rotate(-14deg)}
+  .caseBox .caseDress.dress_glasses{left:50%;top:16px;transform:translateX(-50%);font-size:46px}
+  .caseBox .caseDress.dress_crown{right:-12px;top:-32px;transform:rotate(12deg)}
+  .caseCap b{display:block;font-size:19px;color:#7a4a72}
+  .caseCap span{font-size:13px;color:#a394ad;font-weight:900}
+  .pickChip .miniCase{display:inline-block;width:44px;height:34px;border-radius:8px;background:var(--shell);
+    border:2.5px solid #fffaf0;box-shadow:0 3px 8px rgba(150,100,130,.3),inset 0 0 0 3px var(--paw);position:relative;vertical-align:middle}
+  .pickChip .miniCase::before{content:'';position:absolute;left:50%;top:-9px;transform:translateX(-50%);
+    width:18px;height:8px;border:3.5px solid var(--paw);border-bottom:none;border-radius:8px 8px 0 0}
+
+  /* v6.3 宠物互动：待机呼吸+每只性格动作+爱心粒子+气泡台词 */
+  #pet .stage{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #pet .petImg{transform-origin:50% 88%}
+  #pet .petImg.idle{animation:petIdle 2.6s ease-in-out infinite}
+  @keyframes petIdle{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.03)}}
+  #pet .petImg.act-cat{animation:actCat .95s ease-in-out}
+  @keyframes actCat{0%{transform:scale(1)}30%{transform:scale(1.06,.9) rotate(-2deg)}55%{transform:scale(.97,1.1) translateY(-8px)}80%{transform:scale(1.03,.96)}100%{transform:scale(1)}}
+  #pet .petImg.act-mouse{animation:actMouse .95s ease-in-out}
+  @keyframes actMouse{0%{transform:translateX(0)}20%{transform:translateX(-22px) rotate(-3deg)}45%{transform:translateX(22px) rotate(3deg)}70%{transform:translateX(-12px)}100%{transform:translateX(0)}}
+  #pet .petImg.act-hamster{animation:actHamster .95s ease-in-out}
+  @keyframes actHamster{0%{transform:scale(1)}35%{transform:scale(1.13,1.05)}60%{transform:scale(1.16,1.02) rotate(1.5deg)}100%{transform:scale(1)}}
+  #pet .petImg.act-slime{animation:actSlime .95s ease-in-out}
+  @keyframes actSlime{0%{transform:scale(1)}25%{transform:scale(1.18,.78)}50%{transform:scale(.86,1.18) translateY(-10px)}72%{transform:scale(1.1,.9)}100%{transform:scale(1)}}
+  #pet .petImg.act-dog{animation:actDog .95s ease-in-out}
+  @keyframes actDog{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-26px) rotate(-4deg)}55%{transform:translateY(0) rotate(3deg)}75%{transform:translateY(-14px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
+  #pet .petBubble{position:absolute;left:50%;top:16px;transform:translateX(-50%) rotate(-1.5deg);z-index:3;
+    background:#fffaf0;border:2.5px dashed #e8a4c4;border-radius:99px;padding:7px 16px;
+    font-size:15px;font-weight:900;color:#7a4a72;white-space:nowrap;box-shadow:0 8px 18px rgba(150,100,130,.3);
+    animation:bubblePop .35s cubic-bezier(.2,1.8,.4,1)}
+  #pet .petBubble.hidden{display:none}
+  @keyframes bubblePop{0%{transform:translateX(-50%) scale(.6)}100%{transform:translateX(-50%) scale(1) rotate(-1.5deg)}}
+  #pet .petHint{position:absolute;right:14px;top:14px;background:rgba(255,250,240,.9);border-radius:99px;
+    padding:4px 11px;font-size:12px;font-weight:900;color:#b06a92}
+  #pet .floatHeart{position:absolute;bottom:26%;z-index:2;font-style:normal;font-size:24px;pointer-events:none;
+    animation:heartFloat 1.15s ease-out forwards}
+  @keyframes heartFloat{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-150px) scale(1.25) rotate(14deg);opacity:0}}
+
+  /* v6.4 地图铺满整页宽度无白边：底图已裁左右奶油边，容器负边距吃掉面板内边距、去圆角白框 */
+  #mapbook .mapArt{width:calc(100% + 36px);margin:0 -18px;aspect-ratio:630/1482;
+    border:0;border-radius:0;box-shadow:none}
+
+  /* v6.5 连消播报横幅：贴纸大字弹跳，等级越高字越大越粉 */
+  #praise{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:40;pointer-events:none;
+    font-weight:900;letter-spacing:2px;color:#7a4a72;white-space:nowrap;opacity:0;
+    background:rgba(255,250,240,.94);border:3px dashed #f26ba6;border-radius:99px;padding:10px 26px;
+    box-shadow:0 14px 34px rgba(217,79,141,.4);max-width:94vw;text-align:center}
+  #praise.lv1{font-size:22px}#praise.lv2{font-size:26px}#praise.lv3{font-size:29px;color:#d94f8d}
+  #praise.lv4{font-size:31px;color:#d94f8d}#praise.lv5{font-size:33px;color:#fff;background:linear-gradient(180deg,#ffa8c9,#f26ba6)}
+  #praise.pop{animation:praisePop .95s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes praisePop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-6deg)}
+    18%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}
+    30%{transform:translate(-50%,-50%) scale(1) rotate(-1deg)}
+    78%{opacity:1;transform:translate(-50%,-58%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-78%) scale(.96)}}
+  .praisePt{position:absolute;left:0;top:0;z-index:39;pointer-events:none;font-style:normal;line-height:1}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
