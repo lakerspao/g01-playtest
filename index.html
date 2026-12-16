@@ -248,7 +248,22 @@
   #home .wide.dot::after { content: ''; position: absolute; top: 12px; right: 14px; width: 10px; height: 10px; border-radius: 50%; background: #e07a1f; box-shadow: 0 0 0 3px #ffe4ee; } /* C-DAILY 红点 */
   #home .toggles label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
   /* 每日面板（C-DAILY）：与主页同款奶油面板，三段 .dsec 卡片 */
-  #daily { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(91, 74, 104, .45); z-index: 21; }
+  #daily, #mapbook { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(91, 74, 104, .45); z-index: 21; }
+  #mapbook.hidden { display: none; }
+  #mapbook .panel { width: min(440px, 94vw); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #fff6ec; border: 1px solid #f3d9e3; box-shadow: 0 18px 50px rgba(91, 74, 104, .35); color: #5b4a68; }
+  #mapbook h1 { margin: 0; font-size: 24px; }
+  #mapbook .sub { margin: 0; color: #8a7a96; font-size: 13px; }
+  .mapRoute { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mapNode { width: 58px; padding: 8px 2px; border-radius: 14px; border: 2px solid #e8cfd9; background: #fff; color: #5b4a68; font: inherit; font-size: 11px; cursor: pointer; text-align: center; }
+  .mapNode b { display: block; font-size: 17px; }
+  .mapNode.done { background: #ffe3a3; border-color: #f5b942; }
+  .mapNode.cur { border-color: #ff7eb6; box-shadow: 0 0 0 3px rgba(255,126,182,.35); font-weight: 700; }
+  .mapNode.locked { opacity: .45; cursor: default; }
+  .bookGrid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bookCell { flex: 1 1 28%; padding: 10px 6px; border-radius: 12px; background: #fff; border: 1px solid #f3d9e3; text-align: center; font-size: 12px; color: #5b4a68; }
+  .bookCell.locked { opacity: .45; filter: grayscale(1); }
+  .bookCell.active { border-color: #ff7eb6; font-weight: 700; }
+  .bookCell button { margin-top: 6px; font: inherit; font-size: 12px; padding: 4px 12px; border-radius: 999px; border: 0; background: #ffb7d5; color: #5b4a68; cursor: pointer; }
   #daily .panel { width: min(420px, 92vw); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #fff6ec; border: 1px solid #f3d9e3; box-shadow: 0 18px 50px rgba(91, 74, 104, .35); color: #5b4a68; }
   #daily h1 { margin: 0; font-size: 26px; letter-spacing: 3px; }
   #daily .sub { margin: 0; color: #8a7a96; font-size: 13px; }
@@ -456,6 +471,7 @@
         <label><input type="checkbox" id="tglMusic"> 音乐</label>
         <label><input type="checkbox" id="tglVib"> 震动</label>
       </div>
+      <button id="homeMapbook" class="wide">🗺️ 旅行地图 · 手帐</button>
       <button id="homeTutorial" class="wide">新手引导 · 怎么玩</button>
       <button id="homeClose">回到箱子</button>
     </div>
@@ -472,6 +488,10 @@
         <button id="tutNext">下一步</button>
       </div>
     </div>
+  </div>
+  <!-- 旅行地图·手帐（MAPBOOK）：路线节点+邮戳+四类收集，内容由 ui.showMapbook 画 -->
+  <div id="mapbook" class="hidden" role="dialog" aria-label="旅行地图手帐">
+    <div class="panel" id="mapbookPanel"></div>
   </div>
   <!-- 每日面板（C-DAILY）：今日挑战 / 签到 / 每日任务三段，内容由 ui.showDailyPanel 画（关闭按钮也由它画） -->
   <div id="daily" class="hidden" role="dialog" aria-label="每日">
