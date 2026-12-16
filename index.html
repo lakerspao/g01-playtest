@@ -974,6 +974,18 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js"></script>
+<script type="module" src="./dist/bundle.js?v=20261217a"></script>
+<script>
+// 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
+setTimeout(function () {
+  if (window.__g01Ready || document.querySelector('#fatalOverlay')) return;
+  var d = document.createElement('div');
+  d.id = 'fatalOverlay';
+  d.style.cssText = 'position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:#fdefd9;color:#5b4a68;font:600 17px system-ui,sans-serif;text-align:center;padding:24px';
+  d.innerHTML = '<div style="font-size:44px">🧳</div><div>游戏没打开，点一下重试</div><button style="border:0;border-radius:999px;padding:14px 34px;background:#f06a9a;color:#fff;font:700 17px system-ui,sans-serif">重新打开</button>';
+  d.querySelector('button').onclick = function () { location.reload(); };
+  document.body.appendChild(d);
+}, 8000);
+</script>
 </body>
 </html>
