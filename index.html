@@ -762,6 +762,82 @@
   #pet .shelf img{width:100%;height:150px;object-fit:cover;object-position:50% 62%;display:block}
   #pet .shelf span{position:absolute;left:12px;bottom:10px;background:#fffaf0;border:2px dashed #e8a4c4;border-radius:99px;padding:4px 13px;font-size:13px;font-weight:900;color:#7a4a72;transform:rotate(-2deg)}
 
+  /* 明信片图鉴（2026-12-17）：贴纸手帐风，奶油纸底+梅子描边；卡面=场景图+宠物贴纸+邮票+邮戳拼贴 */
+  #pet .pcShelf{font:inherit;padding:0;cursor:pointer;text-align:left;width:100%}
+  #pet .pcShelf:active{transform:scale(.985)}
+  #pet .pcHead{padding:14px 16px}
+  #pet .pcHeadRow{display:flex;justify-content:space-between;align-items:baseline;color:#7a4a72}
+  #pet .pcHeadRow b{font-size:19px;letter-spacing:1px}
+  #pet .pcHeadRow span{font-size:13px;font-weight:900;color:#b06a92}
+  #pet .pcBar{height:14px;border-radius:99px;background:#fff;border:2px solid #f3c6da;overflow:hidden;margin:9px 0 8px}
+  #pet .pcBar i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(45deg,#f78fb8 0 12px,#f26ba6 12px 24px);transition:width .5s}
+  #pet .pcLatest{font-size:13px;font-weight:900;color:#a06a92}
+  #pet .pcCols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:13px;font-weight:900;color:#8a5a33}
+  #pet .pcGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #pet .pcCard{position:relative;aspect-ratio:.8;padding:0;cursor:pointer;font:inherit;text-align:left;overflow:hidden;
+    background:#fffaf0;border:2.5px solid #7a4a72;border-radius:14px;box-shadow:0 6px 14px rgba(91,74,104,.22)}
+  #pet .pcCard:active{transform:scale(.96) rotate(-1deg)}
+  #pet .pcCard.shake{animation:pcShake .4s}
+  @keyframes pcShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+  .pcScene{position:absolute;left:0;right:0;top:0;height:62%;display:block;border-bottom:2px dashed #e8a4c4}
+  .pcScene img{width:100%;height:100%;object-fit:cover;display:block}
+  .pcWashi{position:absolute;top:-4px;left:50%;transform:translateX(-50%) rotate(-3deg);width:44%;height:13px;
+    background:repeating-linear-gradient(45deg,rgba(255,183,213,.85) 0 6px,rgba(255,216,168,.85) 6px 12px);border-radius:2px;opacity:.9}
+  .pcStamp{position:absolute;top:7px;right:7px;width:30px;height:36px;background:#fff;padding:2.5px;border:1.5px dashed #b06a92;
+    border-radius:3px;transform:rotate(4deg);box-shadow:0 3px 7px rgba(91,74,104,.3);display:block}
+  .pcStamp img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+  .pcPostmark{position:absolute;top:6px;left:6px;width:40px;height:40px;border:2px dashed rgba(122,74,114,.75);border-radius:50%;
+    color:rgba(122,74,114,.9);font-size:9px;font-weight:900;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-12deg);background:rgba(255,250,240,.35);text-align:center;padding:2px}
+  .pcPostmark i{font-style:normal;font-size:8.5px}
+  #pet .pcCard .pcPostmark{display:none}
+  .pcPet{position:absolute;left:7px;bottom:36px;width:40%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+    border:3px solid #fffaf0;outline:2px solid #7a4a72;box-shadow:0 5px 12px rgba(91,74,104,.35);display:block;background:#ffeef4}
+  .pcPet img{width:100%;height:100%;object-fit:cover;display:block}
+  .pcTitle{position:absolute;left:0;right:0;bottom:0;padding:8px 4px 9px;text-align:center;font-size:13.5px;white-space:nowrap;font-weight:900;color:#7a4a72;letter-spacing:.5px}
+  .pcCount{position:absolute;right:7px;bottom:40px;background:#f26ba6;color:#fff;border:2px solid #fff;border-radius:99px;
+    padding:1px 8px;font-size:12px;font-weight:900;box-shadow:0 4px 10px rgba(217,79,141,.45)}
+  #pet .pcCard.locked .pcScene img,#pet .pcCard.locked .pcPet img,#pet .pcCard.locked .pcStamp img{filter:grayscale(.95) brightness(1.08);opacity:.55}
+  #pet .pcCard.locked{background:#f6f0f3;border-color:#c9b8c6}
+  #pet .pcCard.locked .pcTitle{color:#b3a0ae}
+  .pcLockHint{position:absolute;left:5px;right:5px;bottom:42px;text-align:center;font-size:10.5px;font-weight:900;line-height:1.45;color:#8d7590;
+    background:rgba(255,250,240,.88);border:1.5px dashed #c9a8c0;border-radius:9px;padding:3px 2px}
+  #pet .pcLegacyRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #pet .pcLegacy{font:inherit;cursor:pointer;padding:0 0 8px;overflow:hidden;background:#fffaf0;border:2.5px dashed #b06a92;
+    border-radius:14px;box-shadow:0 6px 14px rgba(91,74,104,.18);color:#7a4a72}
+  #pet .pcLegacy img{width:100%;height:64px;object-fit:cover;display:block}
+  #pet .pcLegacy b{display:block;font-size:13px;margin-top:6px}
+  #pet .pcLegacy span{font-size:11px;font-weight:900;color:#b06a92}
+  #pet .pcTip{text-align:center;font-size:13px;font-weight:900;color:#a06a92;padding:2px 8px 6px;line-height:1.6}
+  .pcOverlay{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:rgba(91,74,104,.5);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s;padding:20px}
+  .pcOverlay.in{opacity:1}
+  .pcBig{width:min(340px,88vw);aspect-ratio:.74;perspective:1100px;cursor:pointer;flex:none}
+  .pcFlip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
+  .pcBig.flipped .pcFlip{transform:rotateY(180deg)}
+  .pcFace{position:absolute;inset:0;overflow:hidden;background:#fffaf0;border:3px solid #7a4a72;border-radius:20px;
+    box-shadow:0 22px 48px rgba(60,40,70,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .pcFrontBig .pcScene{height:70%}
+  .pcFrontBig .pcStamp{width:56px;height:66px;top:12px;right:12px}
+  .pcFrontBig .pcPostmark{width:72px;height:72px;top:12px;left:12px;font-size:13px}
+  .pcFrontBig .pcPostmark i{font-size:11.5px}
+  .pcFrontBig .pcPet{width:38%;bottom:17%;left:14px;border-width:4px}
+  .pcFrontBig .pcTitle{font-size:21px;padding:12px 6px 30px;letter-spacing:1px}
+  .pcFrontBig .pcCount{bottom:19%;right:14px;font-size:15px;padding:2px 11px}
+  .pcFlipHint{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:12px;font-weight:900;color:#c08aac}
+  .pcBack{transform:rotateY(180deg);padding:84px 26px 40px;
+    background:repeating-linear-gradient(180deg,#fffaf0 0 33px,#f6dce9 33px 34.5px)}
+  .pcBack .pcStamp{width:56px;height:66px;top:14px;right:14px}
+  .pcBack .pcPostmark{width:72px;height:72px;top:14px;left:14px;font-size:13px}
+  .pcBack .pcPostmark i{font-size:11.5px}
+  .pcMsg{margin:26px 0 0;font-size:21px;line-height:1.75;font-weight:900;color:#6b4a72;letter-spacing:1px}
+  .pcSign{margin:22px 0 0;text-align:right;font-size:18px;font-weight:900;color:#b06a92}
+  .pcMeta{margin:30px 0 0;font-size:13px;font-weight:900;color:#a394ad}
+  .pcClose{font:inherit;font-size:17px;font-weight:900;letter-spacing:2px;color:#fff;cursor:pointer;padding:13px 42px;
+    border-radius:99px;border:3px solid #fffaf0;background:linear-gradient(180deg,#ffa8c9,#f26ba6 55%,#ec5a9c);
+    box-shadow:0 6px 0 #d94f8d,0 14px 28px rgba(217,79,141,.4)}
+  .pcClose:active{transform:translateY(3px);box-shadow:0 3px 0 #d94f8d}
+
   /* v6.2 面板子项不许被 flex 压缩（地图皮肤贴纸被压扁修复） */
   #mapbook .panel>*,#pet .panel>*,#season .panel>*,#daily .panel>*,#ach .panel>*{flex:none}
 
@@ -1145,7 +1221,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217a"></script>
+<script type="module" src="./dist/bundle.js?v=20261217b"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
