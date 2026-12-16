@@ -939,6 +939,7 @@
   /* v6.6 宠物部位骨骼+互动系统：canvas 盖静态图，互动钮行，好感飘字 */
   #pet .stage .petCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}
   #pet .stage .petCanvas.rigOn{opacity:1}
+  #pet .stage:has(.petCanvas.rigOn) .petImg{opacity:0} /* canvas就绪后藏静态底图，防双层重合 */
   #pet .interactRow{display:flex;gap:10px;margin-top:12px}
   #pet .interactBtn{flex:1}
   #pet .interactBtn.doneToday{opacity:.62}
@@ -1022,20 +1023,23 @@
     box-shadow:0 6px 14px rgba(150,100,130,.26);flex:none}
   #daily .tasks .nm{font-weight:900;color:#7a4a72;font-size:14px}
   #daily .tasks .pt{background:#fff0f6;border:1.5px dashed #e8a4c4;border-radius:99px;padding:2px 10px}
-  #daily .tiers{gap:9px}
-  #daily .tier{padding:10px 5px 12px;border-radius:20px;gap:6px;
+  /* 宝箱三档等宽等高对齐（2026-12-17 修右边拥挤/不对称）：grid 三列均分不被内容撑宽、无错位上移 */
+  #daily .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+  #daily .tier{min-width:0;padding:10px 6px 12px;border-radius:20px;gap:6px;
     background:linear-gradient(180deg,#fffdf6,#ffeef6);box-shadow:0 6px 0 #f3c6da,0 12px 22px rgba(150,100,130,.16)}
-  #daily .tier:nth-child(2){transform:translateY(-4px)}
-  #daily .tier .chestImg{width:92px;height:92px;object-fit:cover;border-radius:18px;border:3px solid #fff;
+  #daily .tier .chestImg{width:min(92px,100%);aspect-ratio:1;object-fit:cover;border-radius:18px;border:3px solid #fff;
     box-shadow:0 10px 22px rgba(150,100,130,.3)}
   #daily .tier:not(.reach) .chestImg{filter:saturate(.55) brightness(.96)}
   #daily .tier.got .chestImg{filter:grayscale(.35) opacity(.75)}
   #daily .tier>i{font-size:15px;color:#7a4a72}
-  #daily .rewardChips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
-  #daily .rChip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px dashed #f0b6cc;
-    border-radius:99px;padding:2px 9px 2px 3px}
-  #daily .rChip img{width:24px;height:24px;object-fit:cover;border-radius:50%}
-  #daily .rChip em{font-size:11.5px;font-weight:900;color:#b06a92}
+  /* 奖励芯片两列均衡排布：奇数末枚居中半宽，三档同节奏；预留两行高使按钮齐平 */
+  #daily .rewardChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;min-height:63px;align-content:start}
+  #daily .rChip{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:0;background:#fff;border:1.5px dashed #f0b6cc;
+    border-radius:99px;padding:2px 4px 2px 2px}
+  #daily .rChip:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 3px)}
+  #daily .rChip img{width:22px;height:22px;object-fit:cover;border-radius:50%;flex:none}
+  #daily .rChip em{font-size:11px;font-weight:900;color:#b06a92;white-space:nowrap}
+  #daily .tier .act{margin-top:auto}
   #daily .tierGap{font-size:11.5px;font-weight:900;color:#c98a12;background:#fff8e6;
     border-radius:99px;padding:2px 10px}
   #daily .tier.opening .chestImg{animation:chestOpen .8s ease-in-out}
@@ -1064,6 +1068,244 @@
   #pet .petCloth.slot-eyes{width:36%;left:32%;top:24%}
   #pet .petCloth.slot-neck{width:40%;left:30%;top:44%}
   #pet .petCloth.slot-back{width:52%;left:24%;top:38%;opacity:.96}
+
+  /* v7.0 一屏关键信息（2026-12-17）：各页少滚动，关键信息一页内 */
+  #daily .panel,#pet .panel,#mapbook .panel,#season .panel,#ach .panel{gap:8px;padding:12px 16px 16px}
+  /* 每日手帐压缩：挑战横条+签到紧凑+任务双列+宝箱小图 */
+  #daily .dsec{padding:9px 11px;gap:6px}
+  #daily .challengeCard{flex-direction:row;align-items:center;gap:10px}
+  #daily .challengeImg{width:64px;height:64px;border-radius:14px}
+  #daily .challengeBody{gap:2px}
+  #daily .goBtn{padding:7px 16px;font-size:14px}
+  #daily .signCat{width:40px;height:40px}
+  #daily .cell{padding:5px 1px 4px}
+  #daily .cell .cellPics img{width:22px;height:22px}
+  #daily .signBtn{font-size:14px;padding:8px}
+  #daily .ptsGuide{padding:6px 10px;gap:8px}
+  #daily .ptsGuide>img{width:34px;height:34px}
+  #daily .ptsGuide span{font-size:13px}
+  #daily .tasks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #daily .tasks li{padding:5px 7px;gap:6px}
+  #daily .taskIcon{width:30px;height:30px;border-radius:9px}
+  #daily .tasks .nm{font-size:12px;line-height:1.25}
+  #daily .tier .chestImg{width:min(64px,100%)}
+  #daily .rewardChips{min-height:58px}
+  #daily .bigBtn{padding:11px;font-size:16px}
+  /* 宠物页：舞台限高+各行紧凑，商店小模块入口 */
+  #pet .stage{max-height:300px}
+  #pet .stage img{height:300px;aspect-ratio:auto}
+  #pet .interactRow{margin-top:0}
+  #pet .petThumb{width:52px;height:52px}
+  #pet .actBtn{padding:9px 6px;font-size:14px}
+  #pet .tripBtn{padding:7px 2px}
+  #pet .shelf img{height:64px}
+  #pet .shopEntry{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+    font:inherit;background:linear-gradient(180deg,#fffdf6,#ffeef6);padding:10px 14px}
+  #pet .shopEntryIc{font-size:30px;line-height:1}
+  #pet .shopEntryTx{display:flex;flex-direction:column;gap:1px;flex:1;position:static;background:none;border:0;padding:0;transform:none}
+  #pet .shopEntryTx b{font-size:16px;color:#7a4a72}
+  #pet .shopEntryTx i{font-style:normal;font-size:11.5px;color:#a394ad;font-weight:700}
+  #pet .shopEntryMeta{position:static;background:#fff8e6;border:1.5px dashed #e8a4c4;border-radius:99px;
+    padding:4px 10px;font-size:12px;font-weight:900;color:#b06a92;transform:none;white-space:nowrap}
+  /* 旅行地图一页：地图弹性占满一屏，20节点全可见；底部预览/贴纸紧凑横滑 */
+  #mapbook .panel{overflow:hidden}
+  #mapbook .panel>.mapArt{flex:1 1 auto;min-height:0;width:100%;margin:0;aspect-ratio:auto}
+  #mapbook .mapArt img{object-fit:fill}
+  #mapbook .mapSpot{width:44px;height:34px}
+  #mapbook .mapSpot .badge{width:32px;height:24px;aspect-ratio:auto;font-size:13px}
+  #mapbook .mapSpot .pin{font-size:16px;bottom:74%}
+  #mapbook .casePreview{padding:6px 12px;gap:10px;border-radius:18px}
+  #mapbook .caseBox{width:64px;height:46px;border-radius:10px}
+  #mapbook .caseCap b{font-size:14px}
+  #mapbook .caseCap span{font-size:11px}
+  #mapbook .secTitle{font-size:13px;margin:0}
+  #mapbook .chipRow{gap:7px;padding:2px 2px 4px}
+  #mapbook .pickChip{width:72px;padding:5px 3px;border-radius:14px}
+  #mapbook .pickChip .ic{font-size:20px}
+  #mapbook .pickChip b{font-size:12px}
+  #mapbook .pickChip span{font-size:10px}
+  #mapbook .pickChip .miniCase{width:30px;height:23px}
+  /* 赛季/成就/选关紧凑 */
+  #season .cardGrid{gap:6px}
+  #season .sCard{aspect-ratio:auto;padding:5px 2px}
+  #season .sCard .ic{font-size:19px}
+  #season .bigBtn{padding:11px;font-size:16px}
+  #ach .achList{grid-template-columns:repeat(3,1fr);gap:8px}
+  #ach .achItem{padding:8px 5px 9px;gap:2px}
+  #ach .achMedal{width:46px;height:46px}
+  #ach .achBody b{font-size:12px}
+  #ach .achBody span{font-size:10px;line-height:1.3}
+  #ach .bigBtn{padding:11px;font-size:16px}
+
+  /* v7.1 每日/成就压到一屏 + 选关翻页 */
+  #daily .panel{gap:6px;padding-bottom:10px}
+  #daily .challengeImg{width:52px;height:52px}
+  #daily .cell .cellPics img{width:18px;height:18px}
+  #daily .tasks li{padding:4px 6px}
+  #daily .taskIcon{width:24px;height:24px}
+  #daily .tier{padding:8px 5px 9px;gap:4px}
+  #daily .tier .chestImg{width:min(52px,100%)}
+  #daily .rewardChips{min-height:52px;gap:4px}
+  #daily .rChip img{width:18px;height:18px}
+  #daily .tier .act{padding:7px 4px;font-size:13px}
+  #ach .achItem{padding:6px 4px 7px;gap:1px}
+  #ach .achMedal{width:38px;height:38px}
+  #ach .achBody span{font-size:9.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lvPager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px}
+  .lvPager button{font:inherit;font-weight:900;color:#7a4a72;background:#fffaf0;border:2px dashed #e8a4c4;
+    border-radius:99px;padding:9px 18px;cursor:pointer;box-shadow:0 4px 0 #f3c6da}
+  .lvPager button:disabled{opacity:.4;box-shadow:none}
+  .lvDots{color:#f26ba6;letter-spacing:3px;font-size:13px}
+  #homeLevelsWrap.open{overflow:hidden}
+
+  /* v7.2 成就奖牌容器收小 + 每日任务三列 */
+  #ach .achMark{width:auto;height:auto}
+  #ach .achMedal{width:44px;height:44px}
+  #daily .tasks{grid-template-columns:repeat(3,1fr)}
+  #daily .tasks .nm{font-size:11px}
+  #daily .taskIcon{width:20px;height:20px}
+  #daily .tier .chestImg{width:min(44px,100%)}
+  #daily .rewardChips{min-height:48px}
+  #daily .cell .cellPics img{width:16px;height:16px}
+  #daily .signBtn{padding:6px}
+
+  /* v7.3 奖牌墙一面墙（全奖牌上墙不滚动）+大图详情 */
+  #ach .panel{overflow:hidden}
+  #ach .achList{grid-template-columns:repeat(5,1fr);gap:7px}
+  #ach .achItem{padding:7px 2px 6px;cursor:pointer;border-radius:16px}
+  #ach .achMedal{width:52px;height:52px}
+  #ach .achBody span{display:none}
+  #ach .achBody b{font-size:11px;line-height:1.25}
+  #ach .achSide{font-size:9.5px}
+  #ach .achBar{width:44px;height:4px}
+  .achDetail{position:fixed;inset:0;z-index:40;background:rgba(91,74,104,.55);display:flex;align-items:center;justify-content:center}
+  .achDetailCard{background:linear-gradient(180deg,#fffdf6,#ffeef6);border:3px solid #fff;border-radius:28px;
+    padding:22px;width:min(300px,86vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;
+    box-shadow:0 24px 50px rgba(91,74,104,.4);animation:casePop .4s cubic-bezier(.2,1.6,.4,1)}
+  .achDetailCard img{width:170px;height:170px;object-fit:cover;border-radius:50%;border:4px solid #ffd968;
+    box-shadow:0 14px 34px rgba(217,164,65,.45)}
+  .achDetailCard b{font-size:22px;color:#7a4a72}
+  .achDetailCard span{font-size:14px;color:#8a7a96;line-height:1.5}
+  .achDetailCard em{font-style:normal;font-weight:900;color:#c98a12;background:#fff8e6;border-radius:99px;padding:4px 14px}
+  .achDetailCard .bigBtn{padding:10px 34px;font-size:16px}
+  /* 每日再压一屏 */
+  #daily .dsec{padding:7px 10px}
+  #daily .challengeImg{width:46px;height:46px}
+  #daily .tier .chestImg{width:min(38px,100%)}
+  #daily .rewardChips{min-height:44px}
+  #daily .tier .act{padding:6px 4px}
+  /* 赛季卡面美术：场景图+稀有度框+镭射光 */
+  #season .sCard{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:4px 3px 6px;border-radius:14px;background:#fff;border:2.5px solid #f0c9da;font:inherit;cursor:pointer}
+  #season .sCard.r2{border-color:#8fd8ae}#season .sCard.r3{border-color:#7ec3ee}
+  #season .sCard.r4{border-color:#c39bf0;box-shadow:0 0 10px rgba(160,100,240,.45)}
+  #season .sCard.r5{border-color:#f5b942;box-shadow:0 0 14px rgba(245,185,66,.65);
+    background:linear-gradient(135deg,#fff8e6,#ffe9b8,#fff3d6)}
+  #season .sArt{position:relative;display:block;width:100%;border-radius:10px;overflow:hidden}
+  #season .sArt img{display:block;width:100%;aspect-ratio:1.15;object-fit:cover}
+  #season .sCard.locked .sArt img{filter:grayscale(.9) brightness(.8)}
+  #season .sType{position:absolute;left:3px;top:3px;font-style:normal;font-size:13px;background:rgba(255,250,240,.92);
+    border-radius:99px;padding:1px 5px}
+  #season .sLock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+  #season .sCard b{font-size:12px;color:#7a4a72;line-height:1.2}
+  #season .sSet{font-size:9.5px;color:#a394ad;font-weight:700}
+  #season .sStars{font-size:10px;color:#e8a428;letter-spacing:1px;line-height:1}
+  #season .sCard.r5 .sArt::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,rgba(255,180,240,.35) 55%,transparent 72%);
+    background-size:220% 100%;animation:holoShine 2.6s ease-in-out infinite}
+  @keyframes holoShine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+  /* 开包动画层：撕包→光爆→扇出→翻卡 */
+  .packOv{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 38%,#6b4a7a,#3d2a4d 72%);
+    display:flex;align-items:center;justify-content:center}
+  .packStage{position:relative;width:min(420px,94vw);height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .packBeam{position:absolute;left:50%;top:6%;width:130px;height:420px;transform:translateX(-50%) scaleY(0);
+    background:linear-gradient(180deg,rgba(255,240,180,.95),rgba(255,180,230,.25) 70%,transparent);
+    clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:0;pointer-events:none}
+  .packOv.burst .packBeam{animation:beamUp .9s ease-out both}
+  @keyframes beamUp{0%{transform:translateX(-50%) scaleY(0);opacity:0}35%{opacity:1}100%{transform:translateX(-50%) scaleY(1);opacity:.85}}
+  .foilPack{position:relative;width:190px;height:270px;border:0;cursor:pointer;border-radius:18px;overflow:hidden;
+    background:linear-gradient(150deg,#ff9ec7,#f26ba6 40%,#c39bf0 78%,#7ec3ee);
+    box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.5);
+    animation:packBob 1.8s ease-in-out infinite;font:inherit}
+  @keyframes packBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+  .foilCrimp{position:absolute;left:0;right:0;height:26px;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 6px,rgba(0,0,0,.14) 6px 12px)}
+  .foilCrimp.top{top:0}.foilCrimp.bot{bottom:0}
+  .foilLogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:74px;font-size:56px;color:#fff}
+  .foilLogo b{font-size:24px;letter-spacing:4px;text-shadow:0 3px 0 rgba(150,50,110,.5)}
+  .foilLogo i{font-style:normal;font-size:13px;font-weight:900;background:rgba(255,250,240,.92);color:#b06a92;
+    border-radius:99px;padding:4px 14px;animation:cellPulse 1.2s ease-in-out infinite}
+  .foilPack.tearing{animation:packTear .72s ease-in both}
+  @keyframes packTear{0%{transform:scale(1)}25%{transform:scale(1.06) rotate(-3deg)}55%{transform:scale(1.12) rotate(3deg)}
+    100%{transform:scale(1.25) translateY(30px);opacity:0;filter:brightness(2.2)}}
+  .foilPack.gone{display:none}
+  .packFan{display:flex;gap:12px;perspective:900px;min-height:230px;align-items:center}
+  .flipCard{position:relative;width:118px;height:176px;border:0;background:none;cursor:pointer;font:inherit;padding:0;
+    transform:translateY(90px) rotate(calc((var(--k) - 1) * 14deg)) scale(.6);opacity:0;
+    transition:transform .65s cubic-bezier(.2,1.5,.35,1),opacity .4s}
+  .flipCard.out{transform:translateY(0) rotate(calc((var(--k) - 1) * 7deg));opacity:1}
+  .flipInner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.35,.1,.25,1.25)}
+  .flipCard.flipped .flipInner{transform:rotateY(180deg) scale(1.07)}
+  .flipBack,.flipFront{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px}
+  .flipBack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:44px;
+    background:linear-gradient(150deg,#5b4a8a,#8a5aa8 55%,#f26ba6);color:#fff;border:3px solid #ffd968;
+    box-shadow:0 16px 34px rgba(0,0,0,.4)}
+  .flipBack i{font-style:normal;font-size:11px;font-weight:900;letter-spacing:2px}
+  .flipFront{transform:rotateY(180deg);justify-content:flex-start}
+  .flipFront .sArt img{aspect-ratio:.95}
+  .flipCard.flipped.r4 .flipFront{box-shadow:0 0 26px rgba(180,110,255,.95)}
+  .flipCard.flipped.r5 .flipFront{box-shadow:0 0 34px rgba(255,200,60,1)}
+  .dupTag,.newTag{position:absolute;right:6px;top:6px;font-style:normal;font-size:10.5px;font-weight:900;
+    border-radius:99px;padding:2px 8px;background:#fff8e6;color:#c98a12;border:1.5px dashed #e8a428}
+  .newTag{background:#f26ba6;color:#fff;border-color:#fff;animation:cellPulse 1s ease-in-out infinite}
+  .packSpark{position:absolute;left:50%;top:42%;font-style:normal;pointer-events:none;z-index:3;
+    animation:sparkFly 1.15s ease-out both}
+  @keyframes sparkFly{0%{transform:translate(0,0) scale(.6);opacity:1}
+    100%{transform:translate(var(--dx),var(--dy)) scale(1.35) rotate(160deg);opacity:0}}
+  .packBanner{font-size:21px;font-weight:900;color:#fff;letter-spacing:2px;text-align:center;min-height:30px;
+    text-shadow:0 0 18px rgba(255,200,80,.9)}
+  .packBanner.show{animation:bannerPop .55s cubic-bezier(.2,1.8,.35,1) both}
+  @keyframes bannerPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+  .packHint{color:#ffe9f4;font-weight:900;font-size:15px;margin:0;text-align:center}
+  .packDone{padding:12px 40px;font-size:17px}
+  .hidden{display:none!important}
+
+  /* v7.4 商店入口高度/赛季卡一屏/每日一屏/截断防护 */
+  #pet .shopEntry{min-height:66px;flex:none;overflow:visible}
+  #pet .shopEntryIc{position:static;background:none;border:0;padding:0;transform:none}
+  #season .sArt img{aspect-ratio:1.5}
+  #season .sCard.locked .sArt img{filter:saturate(.4) brightness(.94)}
+  #season .stickerCard{padding:10px 12px}
+  #daily .cell{padding:4px 1px 3px}
+  #daily .tasks li{gap:4px}
+  #daily .secHead b{font-size:14px}
+  img{max-width:100%}
+  #hud{max-width:calc(100vw - 20px);overflow:hidden;text-overflow:ellipsis}
+  #propRow{flex-wrap:wrap}
+
+  /* v7.5 每日压进一屏 + 图片不溢出 */
+  #pet .stage img{width:100%;object-fit:cover}
+  #daily .tier .chestImg{width:min(34px,100%)}
+  #daily .rewardChips{min-height:40px}
+  #daily .dsec{padding:6px 10px}
+  #daily .ptsGuide{padding:4px 10px}
+  #daily .challengeImg{width:42px;height:42px}
+
+  #daily .panel{gap:5px}
+  #daily .signCat{width:32px;height:32px}
+  #daily .tier{padding:6px 5px 7px}
+
+  /* v7.6 商店入口/翻卡正面布局修复 */
+  #pet .shelf .shopEntryTx,#pet .shelf .shopEntryMeta,#pet .shelf .shopEntryIc{position:static;background:none;border:0;transform:none}
+  #pet .shelf .shopEntryMeta{background:#fff8e6;border:1.5px dashed #e8a4c4}
+  .flipFront .sArt img{aspect-ratio:1.25}
+  .flipFront b{font-size:15px}
+  .flipFront .sSet{font-size:11px}
+  .flipFront .sStars{font-size:13px}
+  #season .sCard.locked .sArt img{filter:saturate(.55) brightness(.96)}
+
+  .flipFront b,.flipFront .sSet{display:block;text-align:center;line-height:1.25}
+  .flipFront .sStars{display:block;text-align:center}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -1221,7 +1463,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217b"></script>
+<script type="module" src="./dist/bundle.js?v=20261217e"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
