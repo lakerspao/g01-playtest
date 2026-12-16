@@ -724,14 +724,32 @@
   #daily .tasks li{background:#fff;border:2px dashed #f0b6cc;border-radius:14px;padding:10px 12px;margin-bottom:7px}
   #daily .tasks li.done{background:#e9f7ef;border-color:#b7e4ca}
   #daily .tier{background:#fff;border:2px dashed #f0b6cc;border-radius:16px;padding:12px 4px}
-  /* 成就整页：奖牌墙 */
-  #ach .achList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #ach .achItem{flex-direction:column;align-items:center;text-align:center;gap:5px;padding:16px 8px;
-    border-radius:22px;background:rgba(255,250,240,.92);border:2.5px solid #fff;box-shadow:0 8px 20px rgba(150,100,130,.15)}
-  #ach .achItem.unlocked{background:linear-gradient(180deg,#fff8e6,#ffeeda);border-color:#ffd968}
-  #ach .achMark{width:46px;height:46px;font-size:22px;background:#f3e6f0}
-  #ach .achItem.unlocked .achMark{background:radial-gradient(circle at 35% 35%,#ffe9a8,#e8a428);color:#8a5a33}
-  #ach .achSide{text-align:center}
+  /* 成就整页：奖牌墙（17枚主题奖牌图，图文并茂；已解锁彩色金牌，未解锁灰影+锁） */
+  #ach .achList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #ach .achItem{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 10px 14px;
+    border-radius:24px;background:rgba(255,250,240,.92);border:2.5px solid #fff;box-shadow:0 8px 20px rgba(150,100,130,.15)}
+  #ach .achItem.unlocked{background:linear-gradient(180deg,#fff8e6,#ffeeda);border-color:#ffd968;
+    box-shadow:0 10px 24px rgba(232,164,40,.28)}
+  #ach .achItem.locked,#ach .achItem.placeholder{background:rgba(250,245,249,.85)}
+  #ach .achMark{position:relative;width:118px;height:118px;flex:none;background:none}
+  #ach .achMedal{width:118px;height:118px;object-fit:cover;border-radius:50%;display:block;
+    border:3px solid #fff;box-shadow:0 8px 18px rgba(150,100,130,.28)}
+  #ach .achItem.locked .achMedal,#ach .achItem.placeholder .achMedal{filter:grayscale(.92) brightness(.86) contrast(.92);opacity:.72}
+  #ach .achLock{position:absolute;right:2px;bottom:6px;width:30px;height:30px;border-radius:50%;
+    background:rgba(255,250,240,.95);border:2px solid #e8cfd9;display:flex;align-items:center;justify-content:center;
+    font-size:14px;box-shadow:0 4px 10px rgba(150,100,130,.3)}
+  #ach .achTick{position:absolute;right:2px;bottom:6px;width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#ffe9a8,#e8a428);border:2.5px solid #fff;color:#8a5a33;
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;
+    box-shadow:0 4px 10px rgba(232,164,40,.45)}
+  #ach .achBody{align-items:center}
+  #ach .achBody b{font-size:16px;color:#7a4a72;letter-spacing:1px}
+  #ach .achBody span{font-size:11.5px;line-height:1.4}
+  #ach .achSide{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+  #ach .achBar{width:78%;height:9px;border-radius:99px;background:#f3e6f0;border:1.5px solid #fff;overflow:hidden}
+  #ach .achBar i{display:block;height:100%;border-radius:99px;
+    background:repeating-linear-gradient(45deg,#f78fb8 0 9px,#f26ba6 9px 18px)}
+  #ach .achPill.gold{background:linear-gradient(180deg,#ffe9a8,#ffd968);color:#8a5a33;border:1.5px solid #fff}
   #ach .achSum{background:rgba(255,250,240,.92);border:2.5px solid #fff;border-radius:20px;padding:14px}
 
   /* v6.1 逐页验收修正：返回钮统一木牌（压过各面板 button 底色）、地图略收让皮肤行露头、赛季卡名不挤 */
@@ -799,6 +817,60 @@
     animation:heartFloat 1.15s ease-out forwards}
   @keyframes heartFloat{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-150px) scale(1.25) rotate(14deg);opacity:0}}
 
+
+
+  /* v6.7 每日手帐图文重做：挑战场景卡/签到奖励图格+印章/任务图标进度条/宝箱档位/粒子 */
+  #daily .secHead{display:flex;justify-content:space-between;align-items:center}
+  #daily .streakPill{background:#fff0f6;border:2px dashed #e8a4c4;border-radius:99px;padding:3px 12px;
+    font-size:12px;font-weight:900;color:#b06a92}
+  #daily .challengeCard{flex-direction:row;gap:14px;align-items:stretch}
+  #daily .challengeImg{width:104px;height:104px;object-fit:cover;border-radius:16px;border:3px solid #fff;
+    box-shadow:0 8px 18px rgba(150,100,130,.3);flex:none}
+  #daily .challengeBody{display:flex;flex-direction:column;gap:5px;flex:1;justify-content:center}
+  #daily .challengeName{font-size:19px;font-weight:900;color:#7a4a72}
+  #daily .goBtn{align-self:flex-start;padding:10px 22px;border-radius:99px;font-size:16px;
+    box-shadow:0 8px 18px rgba(217,79,141,.4)}
+  #daily .cell{position:relative;padding:8px 2px 7px;background:linear-gradient(180deg,#fffaf0,#fff0f6);
+    border:2px dashed #f0c9da}
+  #daily .cell .cellIcon{font-size:21px;line-height:1.15;white-space:nowrap;letter-spacing:-4px;filter:drop-shadow(0 3px 3px rgba(150,100,130,.3))}
+  #daily .cell.grand{background:linear-gradient(180deg,#fff3cf,#ffe4ee);border-color:#e8b64c}
+  #daily .cell.grand .cellIcon{font-size:30px}
+  #daily .cell.cur{border:2.5px solid #f26ba6;background:#ffe4ee;animation:cellPulse 1.3s ease-in-out infinite}
+  @keyframes cellPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07);box-shadow:0 8px 18px rgba(242,107,166,.45)}}
+  #daily .cell.done,#daily .cell.got{opacity:.78}
+  #daily .cell.done::after{content:none}
+  #daily .stamp{position:absolute;right:1px;top:14px;transform:rotate(-16deg);border:2px solid #d94f8d;
+    color:#d94f8d;border-radius:6px;padding:0 3px;font-size:11px;font-weight:900;background:rgba(255,250,240,.72)}
+  #daily .stamp.slam{animation:stampSlam .45s cubic-bezier(.2,2.2,.4,1) both}
+  @keyframes stampSlam{0%{transform:rotate(-16deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-16deg) scale(1);opacity:1}}
+  #daily .signBtn{font-size:16px;border-radius:99px;box-shadow:0 8px 18px rgba(217,79,141,.4)}
+  #daily .tasks li{align-items:center;background:#fffaf0;border:1.5px dashed #f0c9da;border-radius:12px;padding:7px 10px}
+  #daily .tasks .taskMid{flex:1;display:flex;flex-direction:column;gap:4px}
+  #daily .taskBar{display:block;height:8px;border-radius:99px;background:#f6e3ee;overflow:hidden}
+  #daily .taskBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffa8c9,#f26ba6);
+    transition:width .6s ease}
+  #daily .tasks li.done .taskBar i{background:linear-gradient(90deg,#8fd8ae,#3a9d6e)}
+  #daily .tier{position:relative;background:linear-gradient(180deg,#fffaf0,#fff0f6);border:2px dashed #f0c9da}
+  #daily .tier .chestIcon{font-size:34px;line-height:1.1;filter:drop-shadow(0 4px 4px rgba(150,100,130,.35))}
+  #daily .tier.reach:not(.got){border-color:#f26ba6;animation:cellPulse 1.4s ease-in-out infinite}
+  #daily .tier.opening .chestIcon{animation:chestOpen .8s ease-in-out}
+  @keyframes chestOpen{0%{transform:scale(1)}25%{transform:scale(1.15) rotate(-7deg)}50%{transform:scale(1.3) rotate(7deg)}75%{transform:scale(1.45) translateY(-8px)}100%{transform:scale(1.2)}}
+  #daily .burstP{position:absolute;left:50%;top:42%;z-index:5;font-style:normal;font-size:17px;pointer-events:none;
+    animation:burstFly .95s ease-out forwards}
+  @keyframes burstFly{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}
+    18%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(40deg);opacity:0}}
+
+  /* v6.6 宠物部位骨骼+互动系统：canvas 盖静态图，互动钮行，好感飘字 */
+  #pet .stage .petCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}
+  #pet .stage .petCanvas.rigOn{opacity:1}
+  #pet .interactRow{display:flex;gap:10px;margin-top:12px}
+  #pet .interactBtn{flex:1}
+  #pet .interactBtn.doneToday{opacity:.62}
+  #pet .interactBtn.doneToday::after{content:' ♥';color:#f26ba6}
+  #pet .floatPts{position:absolute;right:18%;top:38%;z-index:4;font-style:normal;font-size:26px;font-weight:900;
+    color:#f26ba6;text-shadow:0 2px 0 #fffaf0;pointer-events:none;animation:ptsFloat 1.35s ease-out forwards}
+  @keyframes ptsFloat{0%{transform:translateY(0) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-84px) scale(1.15);opacity:0}}
+
   /* v6.4 地图铺满整页宽度无白边：底图已裁左右奶油边，容器负边距吃掉面板内边距、去圆角白框 */
   #mapbook .mapArt{width:calc(100% + 36px);margin:0 -18px;aspect-ratio:630/1482;
     border:0;border-radius:0;box-shadow:none}
@@ -817,6 +889,105 @@
     78%{opacity:1;transform:translate(-50%,-58%) scale(1)}
     100%{opacity:0;transform:translate(-50%,-78%) scale(.96)}}
   .praisePt{position:absolute;left:0;top:0;z-index:39;pointer-events:none;font-style:normal;line-height:1}
+
+  /* v6.8 每日手帐美术升级：场景横幅/贴纸装饰/奖励大图/宝箱美术/积分用途明示（用户判太素没美感） */
+  #daily .panel{background:
+    radial-gradient(circle at 12% 4%,rgba(255,183,213,.5) 0 4px,transparent 5px),
+    radial-gradient(circle at 90% 30%,rgba(168,230,207,.55) 0 4px,transparent 5px),
+    radial-gradient(circle at 6% 62%,rgba(165,216,255,.5) 0 4px,transparent 5px),
+    radial-gradient(circle at 94% 86%,rgba(255,216,168,.6) 0 4px,transparent 5px),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(232,164,196,.13) 27px 28px),
+    linear-gradient(180deg,#fdf6e3,#fdeef2 55%,#f9dde9)}
+  #daily .dailyHero{position:relative;border-radius:26px;overflow:hidden;border:3px solid #fff;
+    box-shadow:0 16px 36px rgba(150,100,130,.3);transform:rotate(-.6deg)}
+  #daily .dailyHero img{display:block;width:100%;aspect-ratio:860/482;object-fit:cover}
+  #daily .dailyHero::before{content:'';position:absolute;left:38%;top:-6px;width:110px;height:26px;z-index:2;
+    background:repeating-linear-gradient(45deg,rgba(255,183,213,.85) 0 10px,rgba(255,240,246,.85) 10px 20px);
+    transform:rotate(-3deg);border-radius:3px;box-shadow:0 3px 8px rgba(150,100,130,.25)}
+  #daily .heroTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%) rotate(-1.5deg);
+    background:rgba(255,250,240,.94);border:2px dashed #e8a4c4;border-radius:99px;padding:5px 16px;
+    font-size:13px;font-weight:900;color:#b06a92;white-space:nowrap;box-shadow:0 6px 14px rgba(150,100,130,.3)}
+  #daily .dsec{position:relative;background:
+    radial-gradient(circle at 96% 8%,rgba(255,216,168,.5) 0 26px,transparent 27px),
+    linear-gradient(180deg,rgba(255,253,246,.97),rgba(255,240,246,.94));
+    border:2.5px solid #fff;box-shadow:0 12px 28px rgba(150,100,130,.18)}
+  #daily .dsec::before{content:'';position:absolute;left:26px;top:-11px;width:84px;height:22px;z-index:2;
+    background:repeating-linear-gradient(45deg,rgba(168,230,207,.8) 0 9px,rgba(240,255,248,.8) 9px 18px);
+    transform:rotate(-4deg);border-radius:3px;box-shadow:0 3px 7px rgba(120,160,140,.3)}
+  #daily .challengeCard{padding:12px}
+  #daily .challengeImg{width:128px;height:128px;border-radius:20px;transform:rotate(-2deg)}
+  #daily .secHead{position:relative}
+  #daily .signCat{width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid #fff;
+    box-shadow:0 8px 18px rgba(150,100,130,.3);margin-left:8px;transform:rotate(3deg);flex:none}
+  #daily .secNote{font-size:12px;color:#a394ad;font-weight:700}
+  #daily .cells{gap:6px;grid-template-columns:repeat(7,minmax(0,1fr))}
+  #daily .cell{min-width:0;overflow:hidden}
+  #daily .cell{padding:8px 1px 7px;border-radius:16px;box-shadow:0 5px 0 #f3c6da,0 10px 18px rgba(150,100,130,.14)}
+  #daily .cell:nth-child(odd){transform:rotate(-1.4deg);background:linear-gradient(180deg,#fffaf0,#ffeef6)}
+  #daily .cell:nth-child(even){transform:rotate(1.2deg);background:linear-gradient(180deg,#f4fff9,#eef7ff)}
+  #daily .cell.cur{transform:rotate(0) scale(1.06)}
+  #daily .cellPics{display:flex;justify-content:center;align-items:center;min-height:46px}
+  #daily .cellPics img{width:46px;height:46px;object-fit:cover;border-radius:12px;border:2px solid #fff;
+    box-shadow:0 5px 12px rgba(150,100,130,.28)}
+  #daily .cellPics img+img{margin-left:-16px;transform:rotate(6deg)}
+  #daily .cellPics.grandPic img{width:56px;height:56px;border-radius:16px}
+  #daily .cell em{font-weight:900;font-size:11px}
+  #daily .ptsGuide{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#fff8e6,#ffeef6);
+    border:2px dashed #e8b64c;border-radius:18px;padding:10px 12px;box-shadow:0 8px 20px rgba(232,164,40,.2)}
+  #daily .ptsGuide>img{width:56px;height:56px;object-fit:cover;border-radius:50%;border:3px solid #fff;
+    box-shadow:0 8px 18px rgba(232,164,40,.4);flex:none;transform:rotate(-4deg)}
+  #daily .ptsGuide span{flex:1;font-size:12.5px;line-height:1.55;color:#7a5a68}
+  #daily .ptsGuide b{color:#b06a92}
+  #daily .coinBal{flex:none!important;background:#fff;border:2px solid #ffd968;border-radius:99px;
+    padding:5px 12px;font-weight:900;color:#c98a12!important;font-size:13px!important;white-space:nowrap}
+  #daily .tasks li{gap:10px;padding:8px 12px 8px 8px;border-radius:16px;
+    background:linear-gradient(180deg,#fffdf6,#fff0f6);box-shadow:0 4px 0 #f3c6da}
+  #daily .taskIcon{width:48px;height:48px;object-fit:cover;border-radius:14px;border:2.5px solid #fff;
+    box-shadow:0 6px 14px rgba(150,100,130,.26);flex:none}
+  #daily .tasks .nm{font-weight:900;color:#7a4a72;font-size:14px}
+  #daily .tasks .pt{background:#fff0f6;border:1.5px dashed #e8a4c4;border-radius:99px;padding:2px 10px}
+  #daily .tiers{gap:9px}
+  #daily .tier{padding:10px 5px 12px;border-radius:20px;gap:6px;
+    background:linear-gradient(180deg,#fffdf6,#ffeef6);box-shadow:0 6px 0 #f3c6da,0 12px 22px rgba(150,100,130,.16)}
+  #daily .tier:nth-child(2){transform:translateY(-4px)}
+  #daily .tier .chestImg{width:92px;height:92px;object-fit:cover;border-radius:18px;border:3px solid #fff;
+    box-shadow:0 10px 22px rgba(150,100,130,.3)}
+  #daily .tier:not(.reach) .chestImg{filter:saturate(.55) brightness(.96)}
+  #daily .tier.got .chestImg{filter:grayscale(.35) opacity(.75)}
+  #daily .tier>i{font-size:15px;color:#7a4a72}
+  #daily .rewardChips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+  #daily .rChip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px dashed #f0b6cc;
+    border-radius:99px;padding:2px 9px 2px 3px}
+  #daily .rChip img{width:24px;height:24px;object-fit:cover;border-radius:50%}
+  #daily .rChip em{font-size:11.5px;font-weight:900;color:#b06a92}
+  #daily .tierGap{font-size:11.5px;font-weight:900;color:#c98a12;background:#fff8e6;
+    border-radius:99px;padding:2px 10px}
+  #daily .tier.opening .chestImg{animation:chestOpen .8s ease-in-out}
+
+  /* v6.9 宠物商店：食物/衣服图文卡 + 装扮上身 */
+  #pet .shopNote{font-size:12.5px;color:#a394ad;font-weight:700;line-height:1.5}
+  #pet .shopGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #pet .shopCard{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:8px 5px 10px;border-radius:20px;background:linear-gradient(180deg,#fffdf6,#ffeef6);
+    border:2px dashed #f0b6cc;box-shadow:0 5px 0 #f3c6da;color:#5b4a68}
+  #pet .shopCard:active{transform:translateY(3px) scale(.98)}
+  #pet .shopCard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:2.5px solid #fff;
+    box-shadow:0 6px 14px rgba(150,100,130,.24)}
+  #pet .shopCard b{font-size:14px;color:#7a4a72}
+  #pet .shopCard span{font-size:11px;color:#a394ad;line-height:1.3;text-align:center}
+  #pet .shopCard em{font-style:normal;font-weight:900;font-size:13px;color:#c98a12;background:#fff8e6;
+    border:1.5px solid #ffd968;border-radius:99px;padding:2px 12px}
+  #pet .shopCard.wearing{border:2.5px solid #f26ba6;background:linear-gradient(180deg,#ffe4ee,#fff0f6)}
+  #pet .petCloth{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(120,70,100,.35));
+    animation:clothPop .5s cubic-bezier(.2,1.8,.4,1)}
+  @keyframes clothPop{0%{scale:.5;rotate:-8deg}100%{scale:1;rotate:0deg}}
+  #pet .shopCard.cantAfford{opacity:.55;filter:saturate(.6)}
+  #pet .shopCard.cantAfford em{color:#b08aa0;background:#f6eef2;border-color:#e3cdd8}
+  #pet .petCloth.slot-back{z-index:1}
+  #pet .petCloth.slot-head{width:34%;left:33%;top:2%}
+  #pet .petCloth.slot-eyes{width:36%;left:32%;top:24%}
+  #pet .petCloth.slot-neck{width:40%;left:30%;top:44%}
+  #pet .petCloth.slot-back{width:52%;left:24%;top:38%;opacity:.96}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -974,7 +1145,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217a"></script>
+<script type="module" src="./dist/bundle.js?v=20261217b"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
