@@ -253,12 +253,18 @@
   #mapbook .panel, #pet .panel, #season .panel { width: min(440px, 94vw); max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; border-radius: 18px; background: #fff6ec; border: 1px solid #f3d9e3; box-shadow: 0 18px 50px rgba(91, 74, 104, .35); color: #5b4a68; }
   #mapbook h1, #pet h1, #season h1 { margin: 0; font-size: 24px; }
   #mapbook .sub, #pet .sub, #season .sub { margin: 0; color: #8a7a96; font-size: 13px; }
-  .mapRoute { display: flex; flex-wrap: wrap; gap: 8px; }
-  .mapNode { width: 58px; padding: 8px 2px; border-radius: 14px; border: 2px solid #e8cfd9; background: #fff; color: #5b4a68; font: inherit; font-size: 11px; cursor: pointer; text-align: center; }
-  .mapNode b { display: block; font-size: 17px; }
-  .mapNode.done { background: #ffe3a3; border-color: #f5b942; }
-  .mapNode.cur { border-color: #ff7eb6; box-shadow: 0 0 0 3px rgba(255,126,182,.35); font-weight: 700; }
-  .mapNode.locked { opacity: .45; cursor: default; }
+  /* MAPBOOK 底图（候选2缎带路版，用户2026-12-16选定）：编号徽章自绘覆盖底图编号，
+     修正底图沿路10/11、12/13互换；三态=盖戳金/当前粉脉冲/锁定灰 */
+  .mapArt { position: relative; width: 100%; aspect-ratio: 1152 / 2048; border-radius: 14px; overflow: hidden; flex: none; }
+  .mapArt img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .mapSpot { position: absolute; transform: translate(-50%, -50%); width: 13%; height: 3.6%; padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; }
+  .mapSpot .badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72%; aspect-ratio: 1.9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #5b4a68; background: #e9e2f2; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 1px 4px rgba(91,74,104,.35); }
+  .mapSpot.done .badge { background: #ffd968; border-color: #f5b942; }
+  .mapSpot.cur .badge { background: #ff9ec7; border-color: #fff; animation: mapPulse 1.2s ease-in-out infinite; }
+  .mapSpot.locked { cursor: default; }
+  .mapSpot.locked .badge { background: rgba(233,226,242,.82); color: #9a8bab; }
+  .mapSpot .pin { position: absolute; left: 50%; bottom: 62%; transform: translateX(-50%); font-size: 17px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(91,74,104,.4)); pointer-events: none; }
+  @keyframes mapPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(255,126,182,.55); } 50% { box-shadow: 0 0 0 7px rgba(255,126,182,.15); } }
   .bookGrid { display: flex; flex-wrap: wrap; gap: 8px; }
   .bookCell { flex: 1 1 28%; padding: 10px 6px; border-radius: 12px; background: #fff; border: 1px solid #f3d9e3; text-align: center; font-size: 12px; color: #5b4a68; }
   .bookCell.locked { opacity: .45; filter: grayscale(1); }
