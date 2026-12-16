@@ -7,7 +7,8 @@
 <meta property="og:title" content="塞行李箱">
 <meta property="og:description" content="翻一翻，凑三个同款，把箱子装空。这局我过不去，你行你来。">
 <meta property="og:image" content="./assets/cover/cover.jpg">
-<title>塞行李箱</title>
+<title>行李箱大作战</title>
+<link rel="icon" href="assets/icons/icon-levels.webp">
 <style>
   :root { --brand: #ffb7d5; --pop0: 1.22; --pop1: 0.94; --magnet-ms: 170ms; }
   * { box-sizing: border-box; }
@@ -247,6 +248,45 @@
   #home .wide span { font-size: 12px; color: #8a7a96; }
   #home .wide.dot::after { content: ''; position: absolute; top: 12px; right: 14px; width: 10px; height: 10px; border-radius: 50%; background: #e07a1f; box-shadow: 0 0 0 3px #ffe4ee; } /* C-DAILY 红点 */
   #home .toggles label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+
+  /* 第一界面 v2 美术定版（2026-12-16 用户判字多/太丑）：全屏奶油插画场景，
+     色板取自主视觉水彩——奶油底 #fdf3e1 / 梅子字 #5b4a68 / 樱粉 #f28bb4 /
+     薄荷 #a8dcc3 / 天蓝 #a9cdea / 奶黄 #f7d98b / 薰衣草 #cdbce8；统一大圆角+柔阴影 */
+  #home{background:linear-gradient(180deg,#fdf6e7 0%,#fdeef2 58%,#f9e3ec 100%)}
+  #home .panel{width:min(430px,100vw);height:100dvh;max-height:100dvh;overflow-y:auto;background:transparent;border:0;box-shadow:none;border-radius:0;padding:18px 22px 22px;gap:10px;scrollbar-width:none}
+  #home .panel::-webkit-scrollbar{display:none}
+  #home .hero{flex:none;position:relative;margin:2px -6px -6px}
+  #home .hero img{width:100%;height:min(45dvh,400px);object-fit:contain;display:block;
+    -webkit-mask-image:radial-gradient(ellipse 82% 80% at 50% 44%,#000 55%,transparent 96%);
+            mask-image:radial-gradient(ellipse 82% 80% at 50% 44%,#000 55%,transparent 96%)}
+  #home h1{text-align:center;font-size:38px;font-weight:900;letter-spacing:6px;color:#5b4a68;margin:0;
+    text-shadow:0 2px 0 #fff,0 4px 14px rgba(242,139,180,.35)}
+  #home .titleBar{width:74px;height:7px;border-radius:99px;margin:2px auto 4px;
+    background:linear-gradient(90deg,#f28bb4,#f7d98b,#a8dcc3,#a9cdea)}
+  #home .continue{background:linear-gradient(180deg,#f79ec0,#ef7fae);color:#fff;border:0;
+    font-size:22px;font-weight:900;letter-spacing:2px;text-align:center;padding:17px;border-radius:99px;
+    box-shadow:0 6px 0 #d95f92,0 14px 26px rgba(217,95,146,.38);transition:transform .08s,box-shadow .08s}
+  #home .continue:active{transform:translateY(4px);box-shadow:0 2px 0 #d95f92,0 8px 16px rgba(217,95,146,.35)}
+  #home .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+  #home .tile{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;
+    padding:15px 2px 13px;border-radius:20px;background:rgba(255,255,255,.82);
+    border:1.5px solid rgba(255,255,255,.9);box-shadow:0 5px 14px rgba(91,74,104,.10);text-align:center}
+  #home .tile:active{transform:scale(.96)}
+  #home .tile .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+  #home .tile .ic svg{width:25px;height:25px;fill:none;stroke:#5b4a68;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #home .tile b{font-size:13px;font-weight:800;color:#5b4a68;letter-spacing:1px}
+  #home .tile.dot::after{content:'';position:absolute;top:8px;right:10px;width:10px;height:10px;border-radius:50%;background:#f0764f;box-shadow:0 0 0 3px #fff}
+  #home .ic-pink{background:#ffd9e8}#home .ic-mint{background:#d3efe0}#home .ic-sky{background:#d7e9f8}
+  #home .ic-butter{background:#fbeec4}#home .ic-lav{background:#e6dcf6}#home .ic-peach{background:#ffe2cf}
+  #homeStreak,#homeCritter{display:none!important}
+  #homeLevelsWrap{display:none;flex-direction:column;gap:10px;margin-top:4px}
+  #homeLevelsWrap.open{display:flex}
+  #homeLevels{max-height:34vh}
+  #home .settings{margin-top:2px}
+  #home .settings summary{cursor:pointer;font-weight:800;color:#9a86ad;text-align:center;padding:6px 0;list-style:none;font-size:14px}
+  #home .settings summary::-webkit-details-marker{display:none}
+  #home .toggles{justify-content:center}
+  #homeClose{align-self:center;background:rgba(255,255,255,.65);border:1.5px solid #f3d9e3;border-radius:99px;color:#9a86ad;font-weight:800;padding:9px 22px;box-shadow:none}
   /* 每日面板（C-DAILY）：与主页同款奶油面板，三段 .dsec 卡片 */
   #daily, #mapbook, #pet, #season { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(91, 74, 104, .45); z-index: 21; }
   #mapbook.hidden, #pet.hidden, #season.hidden { display: none; }
@@ -394,6 +434,159 @@
   #homeCritter .hcInfo b { font-size: 14px; }
   #homeCritter .hcInfo span { font-size: 11.5px; color: #8a7a96; }
   #homeCritter button { flex: none; padding: 6px 10px; font-size: 12px; font-weight: 700; border-radius: 999px; background: #ffb7d5; border-color: #e8a4c0; }
+  /* 第一页 v3 美术方案（2026-12-16 全网同类拆解，HOME-ART-20261216.md）：
+     学 Royal Match/Travel Town「场景即主页+一个大 Play+边缘图标坞」，
+     学收纳物语/旅行串串「手绘场景占满屏、字只剩标签」。
+     构图：logo 字压顶 → 猫主视觉占屏高 ~46% → 大开始钮拇指区 → 底部图标坞。
+     全屏字量：标题6字+关号+8个2字标签，无副标题无数据行。 */
+  #home{background:
+    radial-gradient(120% 55% at 50% -8%,#fff8e6 0%,rgba(255,248,230,0) 60%),
+    linear-gradient(180deg,#fdf3dc 0%,#fde9ef 52%,#f7dbe9 100%)}
+  #home .panel{justify-content:flex-start;padding:14px 20px 18px;gap:8px;overflow:hidden}
+  #home .logo{flex:none;text-align:center;margin-top:6px}
+  #home .logo h1{font-size:40px;letter-spacing:8px;text-indent:8px;line-height:1.15;
+    color:#6b4a7a;-webkit-text-stroke:2px #fff;paint-order:stroke fill;
+    text-shadow:0 3px 0 #f3c6da,0 8px 22px rgba(217,95,146,.30)}
+  #home .logo .tag{display:inline-block;margin-top:2px;padding:2px 14px;border-radius:99px;
+    background:rgba(255,255,255,.75);color:#b06a92;font-size:12px;font-weight:800;letter-spacing:3px}
+  #home .titleBar{display:none}
+  #home .hero{flex:1 1 auto;min-height:0;margin:0 -14px;display:flex;align-items:flex-end;justify-content:center}
+  #home .hero>img:first-child{height:100%;max-height:46dvh;width:auto;max-width:100%;object-fit:contain;
+    border-radius:30px;border:3px solid rgba(255,255,255,.9);box-shadow:0 16px 36px rgba(182,106,146,.28)}
+  #home .float{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(91,74,104,.18));
+    animation:homeBob 3.6s ease-in-out infinite}
+  #home .float.f1{width:84px;left:6px;top:6%;transform:rotate(-8deg)}
+  #home .float.f2{width:72px;right:-2px;top:16%;transform:rotate(9deg);animation-delay:-1.8s}
+  @keyframes homeBob{0%,100%{margin-top:0}50%{margin-top:-9px}}
+  #home .continue{flex:none;width:min(320px,86%);align-self:center;font-size:25px;padding:18px;
+    background:linear-gradient(180deg,#ff9ec4,#f26ba6);border:3px solid #fff;
+    box-shadow:0 7px 0 #d94f8d,0 18px 34px rgba(217,79,141,.42)}
+  #home .grid{flex:none;gap:8px;margin-top:10px;padding:10px;border-radius:26px;
+    background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.85);
+    box-shadow:0 10px 26px rgba(91,74,104,.12);backdrop-filter:blur(4px)}
+  #home .tile{padding:9px 2px 7px;border-radius:18px;background:transparent;border:0;box-shadow:none}
+  #home .tile .ic{width:46px;height:46px;box-shadow:inset 0 -3px 0 rgba(91,74,104,.10),0 4px 10px rgba(91,74,104,.12)}
+  #home .settings{position:absolute;top:12px;right:14px;margin:0;z-index:3}
+  #home .settings summary{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.85);
+    display:grid;place-items:center;font-size:0;box-shadow:0 4px 12px rgba(91,74,104,.16);padding:0}
+  #home .settings summary::before{content:'⚙️';font-size:19px}
+  #home .settings .toggles{position:absolute;right:0;top:50px;width:150px;padding:10px 12px;border-radius:16px;
+    background:#fff;box-shadow:0 12px 28px rgba(91,74,104,.22);flex-direction:column;gap:8px}
+  #home button#homeClose{position:absolute;top:12px;left:14px;z-index:3;width:42px;height:42px;border-radius:50%;
+    background:rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(91,74,104,.16);font-size:0;padding:0;text-align:center}
+  #homeClose::before{content:'✕';font-size:17px;color:#9a86ad;font-weight:900}
+  #homeLevelsWrap{flex:none;max-height:30dvh;overflow-y:auto}
+
+  /* 第一页 v4（2026-12-16 用户判元素太少太像AI+主体须行李箱）：
+     hero 整图=塞满的粉行李箱居中、猫箱边探头配角，旅行贴纸/机票/护照/地图钉
+     前中后三层散布，手绘纸纹去AI味；页面背景同奶油纸色融为场景，撤卡片边框与浮动件。 */
+  #home{background:
+    radial-gradient(130% 60% at 50% -10%,#fffaf0 0%,rgba(255,250,240,0) 55%),
+    linear-gradient(180deg,#fdf6e3 0%,#fdeef2 55%,#f9dde9 100%)}
+  #home .logo h1{font-size:42px;color:#7a4a72;
+    text-shadow:0 2px 0 #fff,0 4px 0 #f3c6da,0 10px 24px rgba(217,95,146,.28)}
+  #home .hero{margin:-4px -18px -10px}
+  #home .hero>img:first-child{max-height:52dvh;border:0;border-radius:0;box-shadow:none;
+    -webkit-mask-image:radial-gradient(115% 100% at 50% 46%,#000 78%,transparent 99%);
+            mask-image:radial-gradient(115% 100% at 50% 46%,#000 78%,transparent 99%)}
+  #home .continue{font-size:26px;padding:19px;border-radius:99px;
+    background:linear-gradient(180deg,#ffa8c9 0%,#f26ba6 55%,#ec5a9c 100%);
+    box-shadow:0 7px 0 #d94f8d,0 18px 34px rgba(217,79,141,.40),inset 0 2px 0 rgba(255,255,255,.65)}
+  #home .grid{background:rgba(255,252,246,.72);border:1.5px solid rgba(255,255,255,.95);
+    box-shadow:0 12px 28px rgba(150,100,130,.16)}
+  #home .tile .ic{border:2px solid rgba(255,255,255,.9)}
+
+  /* 第一页 v5（2026-12-16 用户判底部菜单最不顺眼）：对照 Royal Match/Candy Crush——
+     底栏单排5个满彩大图标、中心位放大、次级入口沿边缘挂行李牌，栏体木牌材质融场景 */
+  #home .panel{position:relative}
+  #home .hero>img:first-child{max-height:50dvh}
+  #home .continue{position:relative;z-index:2}
+  #home .grid{grid-template-columns:repeat(5,1fr);gap:2px;margin:16px -8px 0;padding:14px 8px 10px;
+    border-radius:26px;border:3px solid #b97f4e;
+    background:
+      radial-gradient(circle at 18px 16px,#8a5a33 3.5px,#d9a066 4.5px,transparent 5.5px),
+      radial-gradient(circle at calc(100% - 18px) 16px,#8a5a33 3.5px,#d9a066 4.5px,transparent 5.5px),
+      repeating-linear-gradient(93deg,rgba(138,90,51,.10) 0 2px,transparent 2px 26px),
+      repeating-linear-gradient(0deg,transparent 0 30px,rgba(138,90,51,.16) 30px 32px),
+      linear-gradient(180deg,#f0c491 0%,#e3ac72 55%,#d69a5c 100%);
+    box-shadow:0 6px 0 #a06a3c,0 18px 34px rgba(138,90,51,.35),inset 0 2px 0 rgba(255,246,230,.8),inset 0 -8px 14px rgba(138,90,51,.25);
+    backdrop-filter:none}
+  #home .tile{padding:0 0 2px;background:transparent;border:0;box-shadow:none;gap:1px;overflow:visible}
+  #home .tile img{width:56px;height:56px;object-fit:contain;pointer-events:none;
+    filter:drop-shadow(0 4px 5px rgba(91,58,32,.35));transition:transform .12s}
+  #home .tile b{font-size:13px;font-weight:900;color:#6b4423;letter-spacing:2px;text-indent:2px;
+    text-shadow:0 1px 0 rgba(255,246,230,.9);padding:1px 10px;border-radius:99px}
+  #home .tile:active img{transform:scale(.92)}
+  #home .tile.center{margin-top:-34px}
+  #home .tile.center img{width:76px;height:76px}
+  #home .tile.center::before{content:'';position:absolute;top:-6px;left:50%;width:88px;height:88px;
+    transform:translateX(-50%);border-radius:50%;z-index:-1;
+    background:radial-gradient(circle,#ffd9e8 58%,#ffb7d5 72%,transparent 73%);
+    box-shadow:0 6px 16px rgba(217,95,146,.35)}
+  #home .tile.sel b{background:#f26ba6;color:#fff;text-shadow:none;box-shadow:0 3px 0 #d94f8d}
+  #home .sideTags{position:absolute;left:0;right:0;bottom:158px;z-index:3;pointer-events:none}
+  #home .tagBtn{position:absolute;bottom:0;width:66px;padding:8px 2px 6px;pointer-events:auto;
+    display:flex;flex-direction:column;align-items:center;gap:0;border-radius:14px;
+    background:linear-gradient(180deg,#fffaf0,#ffeeda);border:2px dashed #d9a066;
+    box-shadow:0 6px 14px rgba(138,90,51,.30)}
+  #home .tagBtn::before{content:'';position:absolute;top:5px;left:50%;width:9px;height:9px;
+    transform:translateX(-50%);border-radius:50%;background:#f7dbe9;border:2px solid #d9a066}
+  #home .tagBtn img{width:44px;height:44px;object-fit:contain;pointer-events:none;margin-top:6px;
+    filter:drop-shadow(0 3px 4px rgba(91,58,32,.30))}
+  #home .tagBtn b{font-size:12px;font-weight:900;color:#8a5a33;letter-spacing:2px;text-indent:2px}
+  #home .tagBtn:active{transform:scale(.94) rotate(0deg)}
+  #home .tagL{left:2px;transform:rotate(-7deg)}
+  #home .tagR{right:2px;transform:rotate(7deg)}
+  #home .tagBtn.dot::after{content:'';position:absolute;top:-5px;right:-5px;width:14px;height:14px;
+    border-radius:50%;background:#f04f4f;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  #home .howBtn{position:absolute;top:62px;right:12px;z-index:3;width:44px;height:44px;padding:0;
+    background:transparent;border:0;box-shadow:none}
+  #home .howBtn img{width:44px;height:44px;object-fit:contain;pointer-events:none;
+    filter:drop-shadow(0 4px 6px rgba(91,58,32,.35))}
+  #home .howBtn:active{transform:scale(.92)}
+  #home .settings summary,#home button#homeClose{background:linear-gradient(180deg,#f0c491,#e3ac72);
+    border:2.5px solid #b97f4e;box-shadow:0 4px 0 #a06a3c,0 8px 16px rgba(138,90,51,.30)}
+  #homeClose::before{color:#6b4423}
+
+  /* 自有风格识别 v5：贴纸手帐语言——奶油纸底+梅子手绘描边+爱心行李牌+虚线缝线，
+     logo/按钮/菜单/图标同笔触同材质，拒绝通用粉彩毛玻璃 */
+  #home{background:
+    radial-gradient(circle at 12% 22%,rgba(255,183,213,.35) 0 3px,transparent 4px),
+    radial-gradient(circle at 88% 30%,rgba(168,230,207,.4) 0 3px,transparent 4px),
+    radial-gradient(circle at 78% 12%,rgba(255,216,168,.5) 0 2.5px,transparent 3.5px),
+    linear-gradient(180deg,#fdf6e3 0%,#fdeef2 55%,#f9dde9 100%)}
+  #home .logo{position:relative}
+  #home .logo::before{content:'';position:absolute;top:-8px;left:50%;width:120px;height:24px;
+    transform:translateX(-50%) rotate(-2deg);border-radius:3px;z-index:0;
+    background:repeating-linear-gradient(45deg,rgba(255,183,213,.75) 0 10px,rgba(255,214,232,.75) 10px 20px);
+    box-shadow:0 2px 5px rgba(150,100,130,.18)}
+  #home .logo h1{position:relative;z-index:1;color:#7a4a72;
+    -webkit-text-stroke:7px #fffaf0;paint-order:stroke fill;
+    text-shadow:0 4px 0 #f3c6da,0 10px 22px rgba(217,95,146,.30)}
+  #home .logo .tag{position:relative;z-index:1;background:#fffaf0;border:2px dashed #e8a4c4;
+    color:#b06a92;transform:rotate(-1deg)}
+  #home .continue{border:3px solid #fffaf0;outline:2px dashed rgba(255,250,240,.85);outline-offset:-9px}
+  #home .continue::before,#home .continue::after{content:'';position:absolute;top:50%;width:13px;height:13px;
+    transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#e8a428);
+    border:2px solid #b97f4e;box-shadow:0 2px 4px rgba(91,58,32,.35)}
+  #home .continue::before{left:16px}#home .continue::after{right:16px}
+
+  /* v5 修订：hero 居中消顶部空档、木牌提亮减格纹、图标再放大、行李牌上移不压主钮 */
+  #home .hero{align-items:center;margin-top:2px}
+  #home .grid{background:
+      radial-gradient(circle at 18px 16px,#a06a3c 3.5px,#e8b98a 4.5px,transparent 5.5px),
+      radial-gradient(circle at calc(100% - 18px) 16px,#a06a3c 3.5px,#e8b98a 4.5px,transparent 5.5px),
+      repeating-linear-gradient(94deg,rgba(160,106,60,.07) 0 2px,transparent 2px 34px),
+      linear-gradient(180deg,#f6d3a7 0%,#eec08d 55%,#e5ae74 100%);
+    border-color:#c98d54;box-shadow:0 6px 0 #b97f4e,0 18px 34px rgba(138,90,51,.32),inset 0 2px 0 rgba(255,250,240,.9)}
+  #home .tile img{width:64px;height:64px}
+  #home .tile.center img{width:86px;height:86px}
+  #home .tile.center::before{width:98px;height:98px;top:-8px}
+  #home .sideTags{bottom:212px}
+  #home .continue{width:min(300px,78%)}
+
+  #home .hero>img:first-child{width:106%;max-width:none;height:54dvh;max-height:54dvh;object-fit:cover;object-position:50% 42%}
+  #home .tagR{right:8px}#home .tagL{left:8px}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -463,24 +656,35 @@
   </div>
   <div id="home" class="hidden">
     <div class="panel">
-      <h1>塞行李箱</h1>
-      <p class="sub">翻一翻，凑三个同款，把箱子装空</p>
+      <div class="logo"><h1>行李箱大作战</h1><span class="tag">和猫一起收行李</span></div>
+      <div class="hero"><img src="assets/hero-group.webp" alt="塞满旅行物品的粉色行李箱，五只宠物围着一起收拾"></div>
+      <div class="titleBar"></div>
+      <button id="homeContinue" class="continue"></button>
       <p class="sub" id="homeStreak"></p>
-      <div id="homeLevels"></div>
-      <button id="homeDaily" class="wide"></button>
-      <button id="homeTasks" class="wide"></button> <!-- C-DAILY：签到 · 每日任务入口（.dot 红点 = 今天没签 / 有档位可领） -->
-      <button id="homeAch" class="wide"></button> <!-- C-STARS：成就入口（只展示与纪念，不发奖励） -->
-      <div id="homeCritter" class="hidden"></div> <!-- 午睡猫试点：偷渡客收集占位行（三期迁入手帐） -->
-      <div id="homeThemes" class="row"></div>
-      <div class="row toggles">
-        <label><input type="checkbox" id="tglSfx"> 音效</label>
-        <label><input type="checkbox" id="tglMusic"> 音乐</label>
-        <label><input type="checkbox" id="tglVib"> 震动</label>
+      <div class="sideTags">
+        <button id="homeDaily" class="tagBtn tagL"><img src="assets/icons/icon-daily.webp" alt=""><b>今日</b></button>
+        <button id="homeTasks" class="tagBtn tagR"><img src="assets/icons/icon-sign.webp" alt=""><b>签到</b></button>
       </div>
-      <button id="homeMapbook" class="wide">🗺️ 旅行地图 · 手帐</button>
-      <button id="homePet" class="wide">🐾 宠物小窝 · 远行</button>
-      <button id="homeSeason" class="wide">🎴 赛季相册 · 通行证</button>
-      <button id="homeTutorial" class="wide">新手引导 · 怎么玩</button>
+      <div class="grid">
+        <button id="homeMapbook" class="tile"><img src="assets/icons/icon-map.webp" alt=""><b>地图</b></button>
+        <button id="homePet" class="tile"><img src="assets/icons/icon-pet.webp" alt=""><b>宠物</b></button>
+        <button id="homeLevelsBtn" class="tile center sel"><img src="assets/icons/icon-levels.webp" alt=""><b>选关</b></button>
+        <button id="homeSeason" class="tile"><img src="assets/icons/icon-season.webp" alt=""><b>赛季</b></button>
+        <button id="homeAch" class="tile"><img src="assets/icons/icon-ach.webp" alt=""><b>成就</b></button>
+      </div>
+      <button id="homeTutorial" class="howBtn" aria-label="玩法"><img src="assets/icons/icon-how.webp" alt=""></button>
+      <div id="homeCritter" class="hidden"></div>
+      <div id="homeLevelsWrap">
+        <div id="homeLevels"></div>
+        <div id="homeThemes" class="row"></div>
+      </div>
+      <details class="settings"><summary>设 置</summary>
+        <div class="row toggles">
+          <label><input type="checkbox" id="tglSfx"> 音效</label>
+          <label><input type="checkbox" id="tglMusic"> 音乐</label>
+          <label><input type="checkbox" id="tglVib"> 震动</label>
+        </div>
+      </details>
       <button id="homeClose">回到箱子</button>
     </div>
   </div>
