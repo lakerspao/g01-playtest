@@ -177,6 +177,23 @@
   #ovBadge .starRow.s3 .tag { background: #3a9d6e; color: #fff; }
   #ovBadge .starRow.s2 .tag { background: #f5b942; color: #5b4a68; }
   #ovBadge .achUnlock { margin-top: 6px; padding: 4px 12px; border-radius: 999px; background: #ffd27a; color: #5b4a68; font-size: 12px; font-weight: 700; text-align: center; }
+  #ovBadge .streakSpark { margin-top: 6px; padding: 5px 14px; border-radius: 999px; background: rgba(255,243,191,.85); color: #8a5a1e; font-size: 13px; font-weight: 700; text-align: center; }
+  #ovBadge .streakSpark.spark { background: #ffe3a3; }
+  #ovBadge .streakSpark.flame { background: #ffc46b; color: #7a3c00; }
+  #ovBadge .streakSpark.blaze { background: #ff9d5c; color: #fff; }
+  #tutorial { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(60,40,80,.55); }
+  #tutorial.hidden { display: none; }
+  .tutBox { width: min(86vw, 340px); background: #fff8ef; border-radius: 22px; padding: 26px 22px 20px; text-align: center; box-shadow: 0 14px 44px rgba(0,0,0,.3); }
+  #tutIcon { font-size: 58px; line-height: 1.15; animation: tutWiggle 1s ease-in-out infinite; }
+  @keyframes tutWiggle { 0%,100% { transform: rotate(-9deg) translateX(-5px); } 50% { transform: rotate(9deg) translateX(5px); } }
+  #tutTitle { font-size: 20px; font-weight: 800; color: #5b4a68; margin-top: 8px; }
+  #tutText { font-size: 15px; line-height: 1.65; color: #6b5a78; margin: 10px 0 14px; }
+  #tutDots { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  #tutDots i { width: 8px; height: 8px; border-radius: 50%; background: #e3d3ec; }
+  #tutDots i.on { background: #ff9ec6; }
+  .tutBox .row { display: flex; gap: 10px; justify-content: center; }
+  #tutNext { font: inherit; font-size: 16px; font-weight: 700; padding: 10px 30px; border: 0; border-radius: 999px; background: #ffb7d5; color: #5b4a68; cursor: pointer; }
+  #tutSkip { font: inherit; font-size: 15px; padding: 10px 18px; border: 2px solid #e3d3ec; border-radius: 999px; background: transparent; color: #8a7a96; cursor: pointer; }
   .medals { display: flex; gap: 6px; }
   .medal { padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(255, 246, 236, .5); color: #e0d3ea; font-weight: 700; font-size: 12px; }
   .medal.on { background: #ffd27a; border-color: #ffd27a; color: #5b4a68; }
@@ -394,6 +411,7 @@
         <button class="prop" id="propUndo" data-prop="undo" aria-label="撤回"><i>↶</i>撤回<em>×1</em></button>
         <button class="prop" id="propShuffle" data-prop="shuffle" aria-label="洗牌"><i>⇄</i>洗牌<em>×1</em></button>
         <button class="prop" id="propMoveout" data-prop="moveout" aria-label="移出"><i>⇱</i>移出<em>×1</em></button>
+        <button class="prop" id="shakeBtn" aria-label="摇匀"><i>📳</i>摇匀</button>
       </div>
       <div id="prog"></div>
     </div>
@@ -438,7 +456,21 @@
         <label><input type="checkbox" id="tglMusic"> 音乐</label>
         <label><input type="checkbox" id="tglVib"> 震动</label>
       </div>
+      <button id="homeTutorial" class="wide">新手引导 · 怎么玩</button>
       <button id="homeClose">回到箱子</button>
+    </div>
+  </div>
+  <!-- 新手引导：首次进游戏分步说明，可跳过，主页可重看 -->
+  <div id="tutorial" class="hidden" role="dialog" aria-label="新手引导">
+    <div class="tutBox">
+      <div id="tutIcon">👆</div>
+      <div id="tutTitle"></div>
+      <p id="tutText"></p>
+      <div id="tutDots"></div>
+      <div class="row">
+        <button id="tutSkip">跳过</button>
+        <button id="tutNext">下一步</button>
+      </div>
     </div>
   </div>
   <!-- 每日面板（C-DAILY）：今日挑战 / 签到 / 每日任务三段，内容由 ui.showDailyPanel 画（关闭按钮也由它画） -->
