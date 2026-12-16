@@ -978,7 +978,7 @@
   #pet .shopCard em{font-style:normal;font-weight:900;font-size:13px;color:#c98a12;background:#fff8e6;
     border:1.5px solid #ffd968;border-radius:99px;padding:2px 12px}
   #pet .shopCard.wearing{border:2.5px solid #f26ba6;background:linear-gradient(180deg,#ffe4ee,#fff0f6)}
-  #pet .petCloth{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(120,70,100,.35));
+  #pet .petCloth{position:absolute;z-index:2;pointer-events:none;aspect-ratio:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(120,70,100,.35));
     animation:clothPop .5s cubic-bezier(.2,1.8,.4,1)}
   @keyframes clothPop{0%{scale:.5;rotate:-8deg}100%{scale:1;rotate:0deg}}
   #pet .shopCard.cantAfford{opacity:.55;filter:saturate(.6)}
@@ -1145,7 +1145,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217b"></script>
+<script type="module" src="./dist/bundle.js?v=20261217a"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
