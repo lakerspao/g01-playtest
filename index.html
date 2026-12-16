@@ -587,6 +587,155 @@
 
   #home .hero>img:first-child{width:106%;max-width:none;height:54dvh;max-height:54dvh;object-fit:cover;object-position:50% 42%}
   #home .tagR{right:8px}#home .tagL{left:8px}
+
+  /* ===== 全页美术交互 v6（2026-12-16 23:23 用户截图判定）=====
+     病灶：入口全是弹窗文字面板、选关主页下滑、今日/签到绝对定位遮挡。
+     修法：每入口=整页场景（全屏手帐页），贴纸手帐语言贯穿；
+     今日/签到改入流横排，任何固定元素不压内容。 */
+  #home .sideTags{position:static;display:flex;gap:12px;justify-content:center;margin-top:12px;pointer-events:auto}
+  #home .tagBtn{position:relative;bottom:auto;width:auto;flex-direction:row;gap:6px;padding:6px 18px 6px 10px;border-radius:99px;transform:none}
+  #home .tagBtn::before{display:none}
+  #home .tagBtn img{width:34px;height:34px;margin-top:0}
+  #home .tagBtn b{font-size:15px}
+  #home .tagL,#home .tagR{left:auto;right:auto;transform:none}
+  #home .grid{margin-top:12px}
+  /* 选关=整页：全屏手帐页覆盖主页，自带返回，章节贴纸卡 */
+  #homeLevelsWrap.open{position:fixed;inset:0;z-index:22;max-height:none;overflow-y:auto;
+    padding:16px 20px 28px;gap:14px;
+    background:radial-gradient(circle at 10% 8%,rgba(255,183,213,.4) 0 3px,transparent 4px),
+      radial-gradient(circle at 90% 20%,rgba(168,230,207,.45) 0 3px,transparent 4px),
+      linear-gradient(180deg,#fdf6e3,#fdeef2 55%,#f9dde9)}
+  #homeLevelsWrap .pageHead{display:flex;align-items:center;gap:12px}
+  #homeLevelsWrap .pageHead h2{margin:0;font-size:28px;font-weight:900;letter-spacing:4px;color:#7a4a72;
+    -webkit-text-stroke:5px #fffaf0;paint-order:stroke fill;text-shadow:0 3px 0 #f3c6da}
+  #homeLevels{max-height:none;overflow:visible;gap:16px}
+  #home .chap{background:rgba(255,250,240,.88);border:2.5px solid #fff;border-radius:24px;
+    padding:14px;box-shadow:0 10px 24px rgba(150,100,130,.16)}
+  #home .chapHead b{font-size:16px;color:#7a4a72}
+  #home .lv{flex:1 1 28%;align-items:center;text-align:center;padding:12px 4px 10px;border-radius:18px;
+    background:linear-gradient(180deg,#fff,#fff3f7);border:2px dashed #f0b6cc;box-shadow:0 4px 0 #f3c6da}
+  #home .lv:active{transform:scale(.95)}
+  #home .lv b{font-size:17px;color:#7a4a72}
+  #home .lv .stars{font-size:14px}
+  #homeThemes{justify-content:center}
+  #homeThemes .theme{border-radius:99px;border:2px dashed #d9a066;background:#fffaf0;font-weight:900;color:#8a5a33;padding:8px 20px}
+  #homeThemes .theme.on{background:#f26ba6;color:#fff;border-color:#fff}
+  /* 通用整页场景 */
+  #mapbook,#pet,#season,#daily,#ach{background:#fdf6e3;align-items:stretch;justify-content:center}
+  #mapbook .panel,#pet .panel,#season .panel,#daily .panel,#ach .panel{
+    width:min(430px,100vw);height:100dvh;max-height:100dvh;border:0;border-radius:0;
+    padding:14px 18px 24px;gap:12px;overflow-y:auto;scrollbar-width:none;color:#5b4a68;
+    background:radial-gradient(circle at 8% 6%,rgba(255,183,213,.45) 0 3px,transparent 4px),
+      radial-gradient(circle at 92% 14%,rgba(168,230,207,.5) 0 3px,transparent 4px),
+      radial-gradient(circle at 84% 88%,rgba(255,216,168,.55) 0 3px,transparent 4px),
+      linear-gradient(180deg,#fdf6e3,#fdeef2 55%,#f9dde9)}
+  #mapbook .panel::-webkit-scrollbar,#pet .panel::-webkit-scrollbar,#season .panel::-webkit-scrollbar,
+  #daily .panel::-webkit-scrollbar,#ach .panel::-webkit-scrollbar{display:none}
+  .pageHead{display:flex;align-items:center;gap:10px;flex:none}
+  .pageHead .backBtn{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid #b97f4e;
+    background:linear-gradient(180deg,#f0c491,#e3ac72);box-shadow:0 4px 0 #a06a3c;
+    font-size:19px;font-weight:900;color:#6b4423;cursor:pointer;padding:0}
+  .pageHead .backBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a06a3c}
+  .pageHead h1{margin:0;font-size:27px;font-weight:900;letter-spacing:3px;color:#7a4a72;
+    -webkit-text-stroke:5px #fffaf0;paint-order:stroke fill;text-shadow:0 3px 0 #f3c6da}
+  .pageHead .pill{margin-left:auto;flex:none;background:#fffaf0;border:2px dashed #e8a4c4;border-radius:99px;
+    padding:5px 13px;font-size:13px;font-weight:900;color:#b06a92;transform:rotate(1.5deg)}
+  .bigBtn{flex:none;font:inherit;font-size:19px;font-weight:900;letter-spacing:2px;color:#fff;cursor:pointer;
+    padding:16px;border-radius:99px;border:3px solid #fffaf0;outline:2px dashed rgba(255,250,240,.85);outline-offset:-9px;
+    background:linear-gradient(180deg,#ffa8c9,#f26ba6 55%,#ec5a9c);
+    box-shadow:0 7px 0 #d94f8d,0 16px 30px rgba(217,79,141,.38)}
+  .bigBtn:active{transform:translateY(4px);box-shadow:0 3px 0 #d94f8d}
+  .bigBtn:disabled{opacity:.55}
+  .stickerCard{background:rgba(255,250,240,.92);border:2.5px solid #fff;border-radius:24px;
+    padding:14px;box-shadow:0 10px 24px rgba(150,100,130,.16)}
+  /* 地图整页：缎带路全宽大图，节点大徽章，皮肤/装扮横滑贴纸 */
+  #mapbook .mapArt{border-radius:26px;border:3px solid #fff;box-shadow:0 16px 36px rgba(150,100,130,.28)}
+  #mapbook .mapSpot .badge{width:86%;font-size:15px;border-width:2.5px}
+  #mapbook .mapSpot .pin{font-size:22px}
+  .chipRow{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+  .chipRow::-webkit-scrollbar{display:none}
+  .pickChip{flex:none;width:104px;text-align:center;padding:10px 6px;border-radius:20px;cursor:pointer;
+    background:#fff;border:2px dashed #f0b6cc;box-shadow:0 4px 0 #f3c6da;font:inherit;color:#5b4a68}
+  .pickChip .ic{font-size:30px;line-height:1.2}
+  .pickChip b{display:block;font-size:14px;color:#7a4a72}
+  .pickChip span{font-size:11px;color:#a394ad}
+  .pickChip.locked{opacity:.45;filter:grayscale(.8)}
+  .pickChip.active{border:2.5px solid #f26ba6;background:#ffe4ee}
+  .secTitle{font-size:16px;font-weight:900;color:#7a4a72;letter-spacing:2px;margin:2px 0 -2px}
+  /* 宠物整页：大图舞台+头像条点选+动作大钮，字只剩名字与短标签 */
+  #pet .stage{position:relative;border-radius:28px;overflow:hidden;border:3px solid #fff;
+    box-shadow:0 16px 36px rgba(150,100,130,.28);background:#ffeef4;flex:none}
+  #pet .stage img{width:100%;aspect-ratio:1.18;object-fit:cover;display:block}
+  #pet .stage .nameTag{position:absolute;left:14px;bottom:14px;background:#fffaf0;border:2px dashed #e8a4c4;
+    border-radius:99px;padding:6px 16px;font-size:18px;font-weight:900;color:#7a4a72;transform:rotate(-2deg);
+    box-shadow:0 6px 14px rgba(150,100,130,.25)}
+  #pet .stage .heartTag{position:absolute;right:14px;bottom:14px;background:#f26ba6;color:#fff;
+    border:2.5px solid #fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:900;
+    box-shadow:0 6px 14px rgba(217,79,141,.4)}
+  #pet .stage .roleTag{position:absolute;left:14px;top:14px;background:#ffd968;border:2.5px solid #fff;
+    border-radius:99px;padding:5px 13px;font-size:13px;font-weight:900;color:#8a5a33;transform:rotate(-3deg)}
+  #pet .petStrip{display:flex;gap:10px;justify-content:center;flex:none}
+  #pet .petThumb{width:66px;height:66px;border-radius:50%;padding:0;cursor:pointer;overflow:hidden;
+    border:3px solid #fff;box-shadow:0 6px 14px rgba(150,100,130,.25);background:#ffeef4;position:relative}
+  #pet .petThumb img{width:100%;height:100%;object-fit:cover;display:block}
+  #pet .petThumb.sel{border-color:#f26ba6;transform:scale(1.12)}
+  #pet .petThumb.locked img{filter:grayscale(1) brightness(1.15);opacity:.5}
+  #pet .actRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+  #pet .actBtn{font:inherit;font-size:16px;font-weight:900;color:#7a4a72;cursor:pointer;padding:14px 6px;
+    border-radius:20px;background:#fff;border:2px dashed #f0b6cc;box-shadow:0 5px 0 #f3c6da}
+  #pet .actBtn.on{background:#ffe4ee;border:2.5px solid #f26ba6;color:#d94f8d}
+  #pet .actBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #f3c6da}
+  #pet .tripRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:none}
+  #pet .tripBtn{font:inherit;font-weight:900;color:#8a5a33;cursor:pointer;padding:12px 2px;border-radius:20px;
+    background:linear-gradient(180deg,#fffaf0,#ffeeda);border:2px dashed #d9a066;box-shadow:0 5px 0 #e8c39a;font-size:14px}
+  #pet .tripBtn:active{transform:translateY(3px)}
+  #pet .funRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+  /* 赛季整页：相册卡墙 */
+  #season .cardGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  #season .sCard{aspect-ratio:.78;border-radius:14px;padding:7px 3px;text-align:center;cursor:pointer;
+    background:linear-gradient(180deg,#fff,#fff3f7);border:2px solid #fff;box-shadow:0 6px 14px rgba(150,100,130,.18);
+    font:inherit;color:#5b4a68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  #season .sCard .ic{font-size:24px;line-height:1}
+  #season .sCard b{font-size:11px;color:#7a4a72;line-height:1.25}
+  #season .sCard span{font-size:10px;color:#e8a428;letter-spacing:1px}
+  #season .sCard.locked{opacity:.55;filter:grayscale(.7)}
+  #season .sCard:active{transform:scale(.94) rotate(-1deg)}
+  #season .passBar{height:16px;border-radius:99px;background:#fff;border:2px solid #f3c6da;overflow:hidden}
+  #season .passBar i{display:block;height:100%;border-radius:99px;
+    background:repeating-linear-gradient(45deg,#f78fb8 0 12px,#f26ba6 12px 24px)}
+  /* 每日整页：签到大格+挑战大卡+任务贴纸行 */
+  #daily .cells{gap:7px}
+  #daily .cell{padding:12px 2px;border-radius:16px;background:#fff;border:2px dashed #f0b6cc;font-size:12px;box-shadow:0 4px 0 #f3c6da}
+  #daily .cell.cur{border:2.5px solid #f26ba6;background:#ffe4ee}
+  #daily .cell.done{background:#e9f7ef;border-color:#b7e4ca}
+  #daily .dsec{background:rgba(255,250,240,.92);border:2.5px solid #fff;border-radius:24px;
+    padding:16px;box-shadow:0 10px 24px rgba(150,100,130,.16)}
+  #daily .dsec>b{font-size:18px;color:#7a4a72}
+  #daily .tasks li{background:#fff;border:2px dashed #f0b6cc;border-radius:14px;padding:10px 12px;margin-bottom:7px}
+  #daily .tasks li.done{background:#e9f7ef;border-color:#b7e4ca}
+  #daily .tier{background:#fff;border:2px dashed #f0b6cc;border-radius:16px;padding:12px 4px}
+  /* 成就整页：奖牌墙 */
+  #ach .achList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #ach .achItem{flex-direction:column;align-items:center;text-align:center;gap:5px;padding:16px 8px;
+    border-radius:22px;background:rgba(255,250,240,.92);border:2.5px solid #fff;box-shadow:0 8px 20px rgba(150,100,130,.15)}
+  #ach .achItem.unlocked{background:linear-gradient(180deg,#fff8e6,#ffeeda);border-color:#ffd968}
+  #ach .achMark{width:46px;height:46px;font-size:22px;background:#f3e6f0}
+  #ach .achItem.unlocked .achMark{background:radial-gradient(circle at 35% 35%,#ffe9a8,#e8a428);color:#8a5a33}
+  #ach .achSide{text-align:center}
+  #ach .achSum{background:rgba(255,250,240,.92);border:2.5px solid #fff;border-radius:20px;padding:14px}
+
+  /* v6.1 逐页验收修正：返回钮统一木牌（压过各面板 button 底色）、地图略收让皮肤行露头、赛季卡名不挤 */
+  #homeLevelsWrap .backBtn,#daily .backBtn,#ach .backBtn,#mapbook .backBtn,#pet .backBtn,#season .backBtn{
+    background:linear-gradient(180deg,#f0c491,#e3ac72);border:2.5px solid #b97f4e;color:#6b4423;
+    box-shadow:0 4px 0 #a06a3c;border-radius:50%;width:44px;height:44px;padding:0;font-size:19px}
+  #mapbook .mapArt{width:94%;margin:0 auto}
+  #season .sCard b{font-size:10px;word-break:break-all}
+  #pet .shelf{border-radius:24px;overflow:hidden;border:3px solid #fff;box-shadow:0 12px 28px rgba(150,100,130,.22);flex:none;position:relative}
+  #pet .shelf img{width:100%;height:150px;object-fit:cover;object-position:50% 62%;display:block}
+  #pet .shelf span{position:absolute;left:12px;bottom:10px;background:#fffaf0;border:2px dashed #e8a4c4;border-radius:99px;padding:4px 13px;font-size:13px;font-weight:900;color:#7a4a72;transform:rotate(-2deg)}
+
+  /* v6.2 面板子项不许被 flex 压缩（地图皮肤贴纸被压扁修复） */
+  #mapbook .panel>*,#pet .panel>*,#season .panel>*,#daily .panel>*,#ach .panel>*{flex:none}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
