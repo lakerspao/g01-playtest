@@ -1419,6 +1419,60 @@
   @keyframes confFall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
   .coinFly{position:absolute;top:-30px;font-size:26px;font-style:normal;animation:confFall 1.6s ease-in forwards;pointer-events:none}
   .shardFly{position:fixed;z-index:60;font-style:normal;font-weight:900;color:#7a4a72;background:#fff6ec;border:2px solid #e8a4c4;border-radius:99px;padding:2px 10px;transition:transform .9s ease,opacity .9s ease;pointer-events:none}
+
+  /* v8.1 全游戏审阅修复（2026-12-17 用户令审阅修复字体重叠/干涉/排布；Muse 逐页截图+公益API席独立审） */
+  /* toast 抬到所有弹窗之上（原 z25 被开包50/引导60/明信片80/成就详情40 遮住） */
+  #toast{z-index:90}
+  /* 安全区：viewport-fit=cover 下刘海/手势条避让 */
+  #slotbar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  #home .panel{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom));overflow-y:auto;scrollbar-width:none}
+  #home .panel::-webkit-scrollbar{display:none}
+  #homeLevelsWrap.open{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  #mapbook .panel,#pet .panel,#season .panel,#daily .panel,#ach .panel{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  /* 成就墙矮屏可滚（原 overflow:hidden，360×640 末行奖牌够不着） */
+  #ach .panel{overflow-y:auto}
+  /* 首页标题小屏不被两侧圆钮压字 */
+  #home .logo h1{font-size:clamp(28px,8.6vw,42px);letter-spacing:clamp(2px,1.6vw,8px);text-indent:clamp(2px,1.6vw,8px);white-space:nowrap}
+  /* 设置菜单展开不再盖玩法钮 */
+  #home .settings .toggles{top:104px;z-index:4}
+  /* 复活层双钮顶边对齐（原差 12px） */
+  #overlay.revive #ovBtn{margin-top:0}
+  #overlay.revive #ovBtnRow{margin-top:12px;align-items:stretch}
+  /* 选关卡片等宽等高（原 flex 末行拉满，3+2 两行大小不一） */
+  #home .chap .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #home .lv{flex:none;min-width:0}
+  /* 选关页底部主题钮贴底、空档均匀（原悬在中上、下面大片空） */
+  #homeLevelsWrap.open{display:flex;flex-direction:column}
+  #homeThemes{margin-top:auto;padding-top:18px}
+  /* HUD 小屏不截断 */
+  #hud{white-space:normal}
+  #hud1{white-space:normal;line-height:1.45}
+  /* 开包三卡 360 宽不超屏（原 378px） */
+  .packFan{width:100%;justify-content:center}
+  .flipCard{width:min(118px,29vw);height:min(176px,43.5vw)}
+  /* 宝箱三卡基线对齐（撤中间卡上移 4px 的错位） */
+  #daily .tier:nth-child(2){transform:none}
+  #daily .tier{min-width:0}
+  #daily .tier .chestImg{width:min(92px,100%);height:auto}
+  /* 签到格图不超格宽（360 宽原 46/56px 图被格裁边） */
+  #daily .cell .cellPics img{width:min(46px,100%);height:auto}
+  #daily .cellPics.grandPic img{width:min(56px,100%);height:auto}
+  #daily .cells{grid-template-columns:repeat(7,minmax(0,1fr))}
+  /* 地图皮肤/装扮横滑右缘渐隐提示可滑（原硬切像截断） */
+  .chipRow{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:26px}
+  /* 宠物气泡不盖右上提示、长台词换行 */
+  #pet .petBubble{max-width:calc(100% - 110px);white-space:normal;text-align:center}
+  /* 播报横幅小屏限宽换行 */
+  #praise{max-width:92vw;white-space:normal;text-align:center}
+  /* 结算/成就详情卡矮屏可滚、按钮够得着 */
+  .achDetailCard{max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto}
+  /* 明信片背面长留言可滚不裁落款 */
+  .pcBack{overflow-y:auto}
+  /* critter 教学气泡换行不超宽 */
+  #critterTeach{white-space:normal;max-width:88vw;text-align:center}
+  /* 赛季说明行 ? 钮与文字同行不掉队 */
+  #season .guideLine{display:block;line-height:1.7}
+  #seasonGuideBtn{vertical-align:-5px;margin-left:4px}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -1576,7 +1630,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217k"></script>
+<script type="module" src="./dist/bundle.js?v=20261217l"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
