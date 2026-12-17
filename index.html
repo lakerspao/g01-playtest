@@ -1306,6 +1306,46 @@
 
   .flipFront b,.flipFront .sSet{display:block;text-align:center;line-height:1.25}
   .flipFront .sStars{display:block;text-align:center}
+
+  /* v7.7 每日手帐回退前面版本（用户 2026-12-17 判定：今日挑战大图覆盖+下面全部变回前面版本；
+     以 03:09 压缩批次 25166dd 之前的 5509654 样式为准，撤销 v7.0–v7.5 对 #daily 的一屏压缩） */
+  #daily .panel{gap:12px;padding:16px 18px 20px;overflow-y:auto}
+  #daily .dsec{padding:12px;gap:8px}
+  #daily .secHead b{font-size:18px}
+  /* 今日挑战：场景图铺满整卡，标题/副文案/按钮叠图，半透明底保证可读 */
+  #daily .challengeCard{position:relative;overflow:hidden;padding:0;min-height:196px;border-radius:24px}
+  #daily .challengeImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.25);border:0;border-radius:0;transform:none;box-shadow:none}
+  #daily .challengeBody{position:relative;z-index:1;gap:5px;justify-content:flex-end;align-items:flex-start;
+    padding:14px 16px;background:linear-gradient(180deg,transparent 0%,transparent 34%,rgba(255,246,236,.55) 68%,rgba(255,246,236,.93) 100%)}
+  #daily .challengeBody>b{font-size:17px;color:#7a4a72;background:rgba(255,250,240,.88);border-radius:99px;padding:3px 12px}
+  #daily .challengeName{font-size:24px;font-weight:900;color:#7a4a72;text-shadow:0 2px 0 rgba(255,250,240,.9)}
+  #daily .challengeBody .note{font-size:13px;font-weight:700;color:#8a5a78;background:rgba(255,250,240,.82);border-radius:99px;padding:2px 10px}
+  #daily .goBtn{padding:10px 22px;font-size:16px}
+  /* 签到区恢复旧版大图格 */
+  #daily .signCat{width:64px;height:64px}
+  #daily .cell{padding:8px 1px 7px}
+  #daily .cell .cellPics img{width:46px;height:46px}
+  #daily .cellPics.grandPic img{width:56px;height:56px}
+  #daily .signBtn{font-size:16px;padding:10px 12px}
+  /* 任务区恢复旧版单列大行+大图标 */
+  #daily .ptsGuide{padding:10px 12px;gap:10px}
+  #daily .ptsGuide>img{width:56px;height:56px}
+  #daily .ptsGuide span{font-size:12.5px}
+  #daily .tasks{display:flex;flex-direction:column;gap:7px}
+  #daily .tasks li{gap:10px;padding:8px 12px 8px 8px;margin-bottom:0}
+  #daily .taskIcon{width:48px;height:48px;border-radius:14px}
+  #daily .tasks .nm{font-size:14px;line-height:1.35}
+  /* 宝箱档位恢复旧版大图+奖励片自然排布 */
+  #daily .tiers{display:flex;gap:9px}
+  #daily .tier{flex:1;padding:10px 5px 12px;gap:6px}
+  #daily .tier:nth-child(2){transform:translateY(-4px)}
+  #daily .tier .chestImg{width:92px;height:92px}
+  #daily .rewardChips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:auto;min-height:0}
+  #daily .rChip{padding:2px 9px 2px 3px;gap:4px}
+  #daily .rChip:last-child:nth-child(odd){grid-column:auto;width:auto}
+  #daily .rChip img{width:24px;height:24px}
+  #daily .rChip em{font-size:11.5px;white-space:normal}
+  #daily .tier .act{padding:10px 12px;font-size:14px;margin-top:0}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -1463,7 +1503,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217f"></script>
+<script type="module" src="./dist/bundle.js?v=20261217g"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
