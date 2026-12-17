@@ -1346,6 +1346,13 @@
   #daily .rChip img{width:24px;height:24px}
   #daily .rChip em{font-size:11.5px;white-space:normal}
   #daily .tier .act{padding:10px 12px;font-size:14px;margin-top:0}
+
+  /* v7.8 首页双药丸对称（用户 2026-12-17）：等宽等高、图标+文字居中、单行不折 */
+  #home .sideTags{display:flex;gap:12px;justify-content:center;align-items:stretch}
+  #home .tagBtn{flex:1 1 0;max-width:172px;display:flex;flex-direction:row;align-items:center;justify-content:center;
+    gap:7px;padding:7px 10px;white-space:nowrap}
+  #home .tagBtn img{width:34px;height:34px;flex:none}
+  #home .tagBtn b{font-size:15px;letter-spacing:1px;text-indent:0;white-space:nowrap;line-height:1}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -1503,7 +1510,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217g"></script>
+<script type="module" src="./dist/bundle.js?v=20261217h"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
