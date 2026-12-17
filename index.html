@@ -1353,6 +1353,59 @@
     gap:7px;padding:7px 10px;white-space:nowrap}
   #home .tagBtn img{width:34px;height:34px;flex:none}
   #home .tagBtn b{font-size:15px;letter-spacing:1px;text-indent:0;white-space:nowrap;line-height:1}
+
+  /* v7.9 旅行地图回退前面版本（用户 2026-12-17 判定「地图换回来，尽量保持之前的版本，
+     这个地图太扁了，丑」；以 03:09 一屏压缩批次 25166dd 之前的 5509654 样式为准，
+     撤销 v7.0 对 #mapbook 的一屏压缩：地图竖版原比例铺满整页宽、不压扁，
+     预览卡/皮肤装扮贴纸恢复旧版大尺寸，整页可滚动，功能数据不动） */
+  #mapbook .panel{overflow-y:auto;gap:12px;padding:14px 18px 24px}
+  #mapbook .panel>.mapArt{flex:none;width:calc(100% + 36px);margin:0 -18px;aspect-ratio:630/1482;
+    border:0;border-radius:0;box-shadow:none}
+  #mapbook .mapArt img{object-fit:fill}
+  #mapbook .mapSpot{width:13%;height:3.6%}
+  #mapbook .mapSpot .badge{width:86%;height:auto;aspect-ratio:1.9;font-size:15px;border-width:2.5px}
+  #mapbook .mapSpot .pin{font-size:22px;bottom:62%}
+  #mapbook .casePreview{padding:14px 18px;gap:16px;border-radius:24px}
+  #mapbook .caseBox{width:118px;height:88px;border-radius:16px}
+  #mapbook .caseCap b{font-size:19px}
+  #mapbook .caseCap span{font-size:13px}
+  #mapbook .secTitle{font-size:16px;margin:2px 0 -2px}
+  #mapbook .chipRow{gap:10px;padding:4px 2px 8px}
+  #mapbook .pickChip{width:104px;padding:10px 6px;border-radius:20px}
+  #mapbook .pickChip .ic{font-size:30px}
+  #mapbook .pickChip b{font-size:14px}
+  #mapbook .pickChip span{font-size:11px}
+  #mapbook .pickChip .miniCase{width:44px;height:34px;border-radius:8px}
+
+  /* v7.10 每日手帐照参考图定版（用户 2026-12-17 11:31 指 contact.png 左列「按照这个做」）：
+     页首明信片大图横幅+小字 / 今日挑战左小图卡 / 签到 / 任务单列+宝箱 / 回主页钮 */
+  #daily .dailyBanner{position:relative;flex:none;border-radius:22px;overflow:hidden;
+    border:3px solid #fff;box-shadow:0 14px 30px rgba(150,100,130,.22)}
+  #daily .dailyBanner img{width:100%;display:block;aspect-ratio:860/482;object-fit:cover}
+  #daily .bannerCap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;
+    font-size:12.5px;font-weight:900;color:#7a4a72;background:rgba(255,250,240,.88);
+    border-radius:99px;padding:3px 14px}
+  #daily .challengeCard{flex-direction:row;align-items:center;gap:12px;padding:12px;min-height:0;
+    background:rgba(255,253,246,.95)}
+  #daily .challengeImg{position:static;width:104px;height:104px;flex:none;object-fit:cover;
+    border-radius:18px;border:2.5px solid #fff;box-shadow:0 8px 18px rgba(150,100,130,.25);filter:none}
+  #daily .challengeBody{position:static;padding:0;background:none;gap:6px;flex:1;align-items:center;justify-content:center;text-align:center}
+  #daily .challengeBody>b{font-size:15px;background:none;padding:0}
+  #daily .challengeName{font-size:22px;letter-spacing:3px;text-indent:3px;line-height:1.2}
+  #daily .challengeBody .note{background:none;padding:0;font-size:12px}
+  #daily .goBtn{padding:8px 20px;font-size:15px}
+  /* +20 小角标：任务卡左上角外侧小药丸，标题下移避让、完整可见 */
+  #daily .taskSec{position:relative;margin-top:10px}
+  #daily .taskCornerBadge{position:absolute;left:14px;top:-11px;z-index:3;
+    font-size:11px;font-weight:900;color:#e07a1f;background:#fff8e6;
+    border:1.5px dashed #e8a4c4;border-radius:99px;padding:1px 9px}
+  #daily .tasks li{position:relative;overflow:hidden}
+  #daily .tasks .pt{position:static;flex:none;margin-left:auto}
+  #daily .secHead{position:relative;z-index:1}
+  #daily .secHead b{white-space:nowrap}
+  #daily .dailyBackHome{flex:none;width:100%;padding:13px;font-size:16px;font-weight:900;
+    color:#7a4a72;background:#fffaf0;border:2px dashed #e8a4c4;border-radius:99px;cursor:pointer;
+    box-shadow:0 4px 0 #f3c6da}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -1510,7 +1563,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217h"></script>
+<script type="module" src="./dist/bundle.js?v=20261217i"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
