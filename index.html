@@ -102,7 +102,7 @@
   .chip, .fly { position: absolute; left: 0; top: 0; background-color: var(--col); will-change: transform;
     box-shadow: inset 0 -4px 0 rgba(91, 74, 104, .16), inset 0 2px 0 rgba(255, 255, 255, .45), 0 2px 5px rgba(91, 74, 104, .22); }
   .chip { transform: translate(calc(var(--x, 0px) + var(--mx, 0px)), var(--y, 0px)); transition: transform .22s ease-out; z-index: 2; }
-  .chip.landing { opacity: 0; }
+  .chip.landing { opacity: .55; } /* 飞入中槽内先半透明占位（2026-12-17 槽位空框 P0：卡顿时落地延迟也不许看成空框）*/
   .chip.pop { animation: pop .22s ease-out; } /* 落位回弹：easeOutBack 的过冲量来自 JUICE.LAND_BACK（ui.applyTheme 写进 --pop0 / --pop1）*/
   .chip.magnet { animation: magnet var(--magnet-ms) ease-out; }
   .chip.hitflash { animation: hitflash .09s steps(2, jump-none); }
@@ -1647,7 +1647,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261217n"></script>
+<script type="module" src="./dist/bundle.js?v=20261217o"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
