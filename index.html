@@ -1647,6 +1647,12 @@
     #daily .dailyBanner img{max-height:115px}
     #daily .challengeImg{width:clamp(60px,20vw,80px)}
   }
+  /* 2026-12-18 公益席逐页审阅修复：广告双钮 360 宽必竖排→双列；设置触控目标补足 44px */
+  #ad .adBox{width:min(360px,calc(100vw - 24px));padding-inline:14px}
+  #ad .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #ad .row>button{min-width:0;padding-inline:4px;font-size:14px;white-space:nowrap}
+  #home .settings summary{width:44px;height:44px}
+  #home .settings label{min-height:44px}
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -1811,7 +1817,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261218a"></script>
+<script type="module" src="./dist/bundle.js?v=20261218b"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
