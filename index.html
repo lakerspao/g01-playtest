@@ -1707,7 +1707,7 @@
         <button class="prop" id="propUndo" data-prop="undo" aria-label="撤回"><i>↶</i><span>撤回</span><em>×1</em></button>
         <button class="prop" id="propShuffle" data-prop="shuffle" aria-label="洗牌"><i>⇄</i><span>洗牌</span><em>×1</em></button>
         <button class="prop" id="propMoveout" data-prop="moveout" aria-label="移出"><i>⇱</i><span>移出</span><em>×1</em></button>
-        <button class="prop" id="shakeBtn" aria-label="摇匀"><i>📳</i><span>摇匀</span></button>
+        <button class="prop" id="shakeBtn" aria-label="摇匀"><i>📳</i><span>摇匀</span><em>×3</em></button>
       </div>
     </div>
     <div id="stashRow" class="hidden">
@@ -1827,7 +1827,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261220a"></script>
+<script type="module" src="./dist/bundle.js?v=20261220b"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
