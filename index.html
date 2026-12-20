@@ -643,9 +643,11 @@
   #home .lv.locked{opacity:.94}
   #home .lv.cur{border:2.5px solid #f26ba6;background:#ffe4ee;animation:lvPulse 1.6s ease-in-out infinite}
   @keyframes lvPulse{0%,100%{box-shadow:0 4px 0 #f3c6da}50%{box-shadow:0 4px 0 #f3c6da,0 0 0 5px rgba(242,107,166,.28)}}
-  #homeThemes{justify-content:center}
+  #homeThemes{justify-content:center;align-items:center;gap:10px}
+  #homeThemes .themeLabel{font-weight:900;color:#7a4a72;font-size:15px}
   #homeThemes .theme{min-height:44px;border-radius:99px;border:2px dashed #d9a066;background:#fffaf0;font-weight:900;color:#8a5a33;padding:8px 20px}
   #homeThemes .theme.on{background:#f26ba6;color:#fff;border-color:#fff}
+  #homeThemes .theme[data-theme="beach"].on{background:#3bbfa5}
   /* 通用整页场景 */
   #mapbook,#pet,#season,#daily,#ach{background:#fdf6e3;align-items:stretch;justify-content:center}
   #mapbook .panel,#pet .panel,#season .panel,#daily .panel,#ach .panel{
@@ -1482,9 +1484,9 @@
   #home .lvState{position:static;font-size:12px;padding:2px 4px;box-shadow:none}
   #home .lvMarks{flex-wrap:wrap}
   #home .lv .mut{position:static;font-size:10px;padding:2px 3px;letter-spacing:0}
-  /* 选关页底部主题钮贴底、空档均匀（原悬在中上、下面大片空） */
+  /* 选关页主题行贴章节卡下方（原贴底孤悬、中间大片空，玩家找不到） */
   #homeLevelsWrap.open{display:flex;flex-direction:column}
-  #homeThemes{margin-top:auto;padding-top:18px}
+  #homeThemes{margin-top:2px;padding:12px 0 4px}
   /* HUD 小屏不截断 */
   #hud{white-space:normal}
   #hud1{white-space:normal;line-height:1.45}
@@ -1894,7 +1896,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261220c"></script>
+<script type="module" src="./dist/bundle.js?v=20261220d"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {

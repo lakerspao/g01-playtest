@@ -1,14 +1,1 @@
-{
-  "id": "beach",
-  "name": "海滩",
-  "caseShell": "#e6c78f",
-  "caseTrim": "#3a3128",
-  "lining": "#5a6678",
-  "lidInner": "#4c5a68",
-  "ground": "#10161e",
-  "bg": "#0f1720",
-  "matcap": { "key": [1, 0.93, 0.8], "fill": [0.5, 0.66, 0.9], "ambient": [0.5, 0.53, 0.58], "rim": [1, 0.96, 0.86] },
-  "items": { "hat": "#ff7aa8" },
-  "decals": ["palm", "sun", "shell"],
-  "decalColor": "#5a4632"
-}
+{"accents":{"ball.heart":"#ff9d8a","ball.mint":"#a5d8ff","bottle.lid":"#ff9d8a","bottle.straw":"#a8e6cf","camera.ring":"#ff9d8a","camera.side":"#a8e6cf","hat.band":"#ff9d8a","jeans.heart":"#ff9d8a","shirt.button":"#7fd8c9"},"bg":"#dff3fb","casePaw":"#ff9d8a","casePocket":"#a5d8ff","caseShell":"#8fd9be","caseTrim":"#fff6ec","decalColor":"#ff8f76","decals":["palm","sun","shell"],"ground":"#f2dfba","id":"beach","items":{"ball":"#ffe29a","book":"#9fe3c6","bottle":"#a5d8ff","camera":"#d0bfff","charger":"#fff6ec","hat":"#f9ecb8","jeans":"#7fb8ec","kit":"#a8e6cf","laptop":"#ffd8a8","shirt":"#ffb59d","socks":"#ffb7d5","toy":"#bfe3f7"},"lidInner":"#e8f6fb","lidStrap":"#ff9d8a","lining":"#d9b98a","matcap":{"ambient":[0.64,0.63,0.58],"fill":[0.6,0.76,0.92],"key":[1,0.97,0.88],"keyGain":0.5,"rim":[1,0.97,0.9]},"name":"海滩","rug":"#f7e3ba","rugEdge":"#fff6ec"}
