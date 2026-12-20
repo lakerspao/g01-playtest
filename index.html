@@ -255,7 +255,6 @@
   #home .cbar { flex: 1; height: 6px; border-radius: 3px; background: #f3d9e3; overflow: hidden; }
   #home .cbar i { display: block; height: 100%; background: var(--brand); border-radius: 3px; }
   #home .chap .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  #homeStreak.on { color: #e0a030; } /* 连胜中：亮出来 */
   #home .lv b { font-size: 15px; }
   #home .lv span { font-size: 12px; color: #8a7a96; }
   #home .lv em { font-style: normal; font-size: 11px; color: #e0a030; }
@@ -296,7 +295,6 @@
   #home .tile.dot::after{content:'';position:absolute;top:8px;right:10px;width:10px;height:10px;border-radius:50%;background:#f0764f;box-shadow:0 0 0 3px #fff}
   #home .ic-pink{background:#ffd9e8}#home .ic-mint{background:#d3efe0}#home .ic-sky{background:#d7e9f8}
   #home .ic-butter{background:#fbeec4}#home .ic-lav{background:#e6dcf6}#home .ic-peach{background:#ffe2cf}
-  #homeStreak,#homeCritter{display:none!important}
   #homeLevelsWrap{display:none;flex-direction:column;gap:10px;margin-top:4px}
   #homeLevelsWrap.open{display:flex}
   #homeLevels{max-height:34vh}
@@ -430,7 +428,7 @@
     background: #fff6ec; color: #5b4a68; border: 3px solid #5b4a68; box-shadow: 0 0 0 4px #fff6ec, 0 16px 40px rgba(91, 74, 104, .34); }
   #critterCard .ccFrame { width: 100%; aspect-ratio: 11 / 6.5; border-radius: 16px; overflow: hidden; background: #ffeef4;
     border: 2.5px solid #5b4a68; box-shadow: inset 0 0 0 3px #fff6ec; }
-  #critterCardArt { width: 100%; height: 100%; display: block; }
+  #critterCard .ccArtImg { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 38%; }
   #critterCard .ccHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   #critterCard .ccName { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 800; letter-spacing: 1px; color: #5b4a68; }
   #critterCard .ccTag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ffd8a8; color: #5b4a68; border: 1.5px solid rgba(91, 74, 104, .22); }
@@ -446,12 +444,6 @@
   /* 胜局交友绘本爪印盖章条 + 主页偷渡客试点占位卡 */
   #ovBadge .critterFriendStamp { margin-top: 6px; padding: 6px 14px; border-radius: 999px; background: #fff3bf; color: #5b4a68;
     border: 2px solid #5b4a68; box-shadow: 0 0 0 2px #fff6ec; font-size: 13px; font-weight: 800; text-align: center; }
-  #homeCritter { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px;
-    background: #fff9f2; border: 1.5px dashed #f0b6cc; color: #5b4a68; }
-  #homeCritter .hcInfo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  #homeCritter .hcInfo b { font-size: 14px; }
-  #homeCritter .hcInfo span { font-size: 11.5px; color: #8a7a96; }
-  #homeCritter button { flex: none; padding: 6px 10px; font-size: 12px; font-weight: 700; border-radius: 999px; background: #ffb7d5; border-color: #e8a4c0; }
   /* 第一页 v3 美术方案（2026-12-16 全网同类拆解，HOME-ART-20261216.md）：
      学 Royal Match/Travel Town「场景即主页+一个大 Play+边缘图标坞」，
      学收纳物语/旅行串串「手绘场景占满屏、字只剩标签」。
@@ -1663,6 +1655,81 @@
   #ad .row>button{min-width:0;padding-inline:4px;font-size:14px;white-space:nowrap}
   #home .settings summary{width:44px;height:44px}
   #home .settings label{min-height:44px}
+
+  /* ===== 2026-12-20 全盘审查修复（P0/P1/P2）===== */
+  /* P0-2 备案号页脚：首页底部安全区小字，不遮挡 */
+  #home .icpFoot{flex:none;margin:2px 0 0;text-align:center;font-size:11px;line-height:1.4}
+  #home .icpFoot a{color:#b39bb5;text-decoration:none}
+  /* P1-4 继续钮：不折行、铆钉不压字（左右留白避开铆钉） */
+  #home .continue{white-space:nowrap;padding-inline:44px;font-size:clamp(19px,6vw,26px);width:min(330px,92%)}
+  /* P1-4 设置展开不与左上×/玩法钮重叠：齿轮占工具条第4格，展开条浮层右对齐 */
+  #home .homeTools{position:relative}
+  #home .settings{grid-column:4}
+  #home .settings .toggles{position:absolute;right:0;top:52px;width:min(320px,86vw);z-index:6;
+    flex-direction:row;flex-wrap:wrap;justify-content:space-evenly;box-shadow:0 14px 30px rgba(91,74,104,.28)}
+  #home .icpSet{flex-basis:100%;margin:2px 0 0;text-align:center;font-size:11px}
+  #home .icpSet a{color:#b39bb5;text-decoration:none}
+  /* P2-2 玩法钮木牌底托与左右圆木钮统一 */
+  #home .howBtn{background:linear-gradient(180deg,#f0c491,#e3ac72);border:2.5px solid #b97f4e;
+    border-radius:50%;box-shadow:0 4px 0 #a06a3c,0 8px 16px rgba(138,90,51,.30);display:grid;place-items:center}
+  #home .howBtn img{width:34px;height:34px}
+  /* P1-4 对局 HUD 小屏单行不折、不压箱盖 */
+  #hud{max-width:calc(100vw - 20px)}
+  #hud1{white-space:nowrap;font-size:min(14px,3.55vw)}
+  /* P2-1 选关返回钮居中 */
+  .pageHead .backBtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1}
+  /* P1-3 对话气泡不裁切：动画不再带 translateX(-50%)，hint 不再把气泡顶到左缘 */
+  #pet .petBubble{animation:bubblePop2 .35s cubic-bezier(.2,1.8,.4,1);transform:none;max-width:calc(100% - 16px)}
+  @keyframes bubblePop2{0%{transform:scale(.6)}100%{transform:scale(1)}}
+  #pet .stage .petHint{margin-left:0}
+  /* P1-9 通行证奖励轨 */
+  #season .passTrack{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;flex:none}
+  #season .passTrack::-webkit-scrollbar{display:none}
+  #season .passNode{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:7px 2px;border-radius:14px;background:#fff;border:2px dashed #f0c9da;text-align:center}
+  #season .passNode b{font-size:12px;color:#7a4a72}
+  #season .passNode i{font-style:normal;font-size:11px;color:#a06a92;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
+  #season .passNode em{font-style:normal;font-size:10px;font-weight:900;color:#b39bb5}
+  #season .passNode.reached{border-color:#f26ba6;background:#ffe4ee}
+  #season .passNode.reached em{color:#d94f8d}
+  #season .passNode.claimed{opacity:.55}
+  #season .passNode.claimed em{color:#3a9d6e}
+  #season .cloudNote{flex:none;text-align:center;font-size:12px;color:#a394ad}
+  /* P0-3 赛季卡图不压扁：竖图完整呈现于奶油底 */
+  #season .sArt{background:#fff6ec;border-radius:10px;overflow:hidden}
+  #season .sCard img,.flipFront .sArt img{object-fit:contain}
+  /* P2-3 纪念品墙 */
+  #mapbook .souvBox{display:flex;flex-direction:column;gap:8px}
+  #mapbook .souvBox>b{font-size:16px;color:#7a4a72}
+  #mapbook .souvGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  #mapbook .souv{position:relative;aspect-ratio:.85;border-radius:12px;background:#f3e9f2;border:2px dashed #d9c2d8;
+    display:grid;place-items:center;overflow:hidden}
+  #mapbook .souv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #mapbook .souv i{position:relative;font-style:normal;font-weight:900;font-size:13px;color:#a98bab;
+    background:rgba(255,250,240,.88);border-radius:99px;padding:1px 7px}
+  #mapbook .souv.got{border:2px solid #f5b942}
+  #mapbook .souv.got i{color:#8a5a33;background:rgba(255,217,104,.92)}
+  #mapbook .souvTip{font-size:12px;color:#a394ad}
+  /* P2-2 地图装扮水彩图 */
+  #mapbook .casePawImg{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);
+    border-radius:50%;object-fit:cover;border:2.5px solid #fffaf0;box-shadow:0 3px 8px rgba(91,74,104,.3)}
+  #mapbook .caseDressImg{position:absolute;width:52px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(120,70,100,.35))}
+  #mapbook .caseDressImg.dress_scarf{left:50%;top:-26px;transform:translateX(-50%)}
+  #mapbook .caseDressImg.dress_hat{left:-18px;top:-32px;transform:rotate(-14deg);width:58px}
+  #mapbook .caseDressImg.dress_glasses{left:50%;top:8px;transform:translateX(-50%);width:60px}
+  #mapbook .caseDressImg.dress_crown{right:-14px;top:-34px;transform:rotate(12deg)}
+  #mapbook .pickChip .dressIc{width:40px;height:40px;object-fit:contain}
+  /* P2-2 明信片宠物小图统一（未收集灰态一致） */
+  #pet .pcPetIc{width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:-5px;border:1.5px solid #fff}
+  #pet .pcCard.locked .pcPetIc{filter:grayscale(.95);opacity:.6}
+  #pet .pcShelf small{white-space:nowrap}
+  #pet .pcHeadRow span{white-space:nowrap}
+  /* P2-5 补签钮不孤字折行 */
+  #daily .makeupBtn{white-space:nowrap}
+  @media (max-width:380px){
+    #home .continue{letter-spacing:1px}
+    #daily .dailyJournal .row button{font-size:12px;padding-inline:2px}
+  }
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "cannon-es": "./vendor/cannon-es.js" } }
@@ -1746,13 +1813,13 @@
             <label><input type="checkbox" id="tglSfx"> 音效</label>
             <label><input type="checkbox" id="tglMusic"> 音乐</label>
             <label><input type="checkbox" id="tglVib"> 震动</label>
+            <p class="icpSet"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026038996号</a></p>
           </div>
         </details>
       </div>
       <div class="logo"><h1>行李箱大作战</h1><span class="tag">和猫一起收行李</span></div>
       <div class="hero"><img src="assets/hero-group.webp" alt="塞满旅行物品的粉色行李箱，五只宠物围着一起收拾"></div>
       <button id="homeContinue" class="continue"></button>
-      <p class="sub" id="homeStreak"></p>
       <div class="sideTags">
         <button id="homeDaily" class="tagBtn tagL"><img src="assets/icons/icon-daily.webp" alt=""><b>今日</b></button>
         <button id="homeTasks" class="tagBtn tagR"><img src="assets/icons/icon-sign.webp" alt=""><b>签到</b></button>
@@ -1764,11 +1831,11 @@
         <button id="homeSeason" class="tile"><img src="assets/icons/icon-season.webp" alt=""><b>赛季</b></button>
         <button id="homeAch" class="tile"><img src="assets/icons/icon-ach.webp" alt=""><b>成就</b></button>
       </div>
-      <div id="homeCritter" class="hidden"></div>
       <div id="homeLevelsWrap">
         <div id="homeLevels"></div>
         <div id="homeThemes" class="row"></div>
       </div>
+      <p class="icpFoot"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026038996号</a></p>
     </div>
   </div>
   <!-- 新手引导：首次进游戏分步说明，可跳过，主页可重看 -->
@@ -1801,7 +1868,7 @@
   <!-- 一格漫画介绍卡（午睡猫试点：五段式绘本明信片，一点即关） -->
   <div id="critterCard" class="hidden" role="dialog" aria-label="午睡猫介绍卡">
     <div class="ccBox">
-      <div class="ccFrame"><canvas id="critterCardArt" width="440" height="260"></canvas></div>
+      <div class="ccFrame"><img class="ccArtImg" src="assets/pets/cat.webp" alt="午睡猫"></div>
       <div class="ccHead">
         <div class="ccName"><span>🐾</span><span id="ccNameText">午睡猫</span></div>
         <span class="ccTag" id="ccTagText">爱打盹</span>
@@ -1827,7 +1894,7 @@
 </div>
 <!-- 上线包：esbuild 打的单文件（node build.mjs 生成；tools/size.py 把关包体）。
      开发看源码：把下面一行换成 <script type="module" src="./src/main.js"></script>（上面那段 importmap 就是给它用的） -->
-<script type="module" src="./dist/bundle.js?v=20261220b"></script>
+<script type="module" src="./dist/bundle.js?v=20261220c"></script>
 <script>
 // 启动看门狗：bundle 加载失败/顶层抛错时不留空白骨架，8 秒没 ready 就亮重试层（2026-12-17 真机空白事故）
 setTimeout(function () {
